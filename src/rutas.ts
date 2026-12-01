@@ -49,7 +49,7 @@ const PAGINA_DE: Record<string, Ruta> = {
   servicios: '/servicios', 'como-trabajamos': '/nosotros',
   proyectos: '/proyectos',
   contacto: '/contacto', 'consulta-directa': '/contacto',
-  productos: '/productos', 'golondrina-personal-demo': '/productos', 'mostrador-demo': '/productos', 'hardware-studio-3d': '/productos',
+  productos: '/productos', 'golondrina-personal-demo': '/productos', 'mostrador-demo': '/productos', 'punto-de-venta-demo': '/productos', 'gestion-comercial-demo': '/productos', 'reservas-canchas-demo': '/productos', 'catalogo-aberturas-demo': '/productos', 'hardware-studio-3d': '/productos',
   'aplicaciones-golondrina': '/productos', 'aviso-seguridad': '/productos', 'tero-proximamente': '/productos', 'tablero-golondrina': '/productos', 'precios-golondrina': '/productos',
   'robotica-3d': '/robotica', 'robot-creacion': '/robotica',
   facturacion: '/presupuesto', combos: '/presupuesto',

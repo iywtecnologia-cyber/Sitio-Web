@@ -9,7 +9,7 @@ const AREAS = equipoPorArea();
 
 // En la web se muestran sólo los fundadores; el resto del equipo está en el organigrama completo (PDF).
 export const EquipoAreas: React.FC = () => {
-  const fundadores = AREAS.find((a) => a.id === 'cofundadores')?.integrantes ?? [];
+  const fundadores = FOUNDERS.filter((x) => x.area === 'cofundadores' || x.fundador);
   return (
     <>
       <p className="text-sm text-slate-400 mb-4">
