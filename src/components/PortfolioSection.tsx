@@ -39,64 +39,47 @@ export interface ProjectCase {
 }
 
 export const PROJECTS_DATA: ProjectCase[] = [
-  {
-    id: 'agenda-odontologica',
-    category: 'Consultorios & Gestión de Pacientes',
-    title: 'Agenda Odontológica: Ficha y Gestión Integral',
-    highlightNumber: 'Todo en un lugar',
-    highlightText: 'Ficha, obra social, adjuntos y contacto directo del paciente',
-    icon: Activity,
-    badgeColor: 'border-cyan-500/40 text-cyan-300 bg-cyan-950/30',
-    demoUrl: 'https://agendaodontologica-9is7.onrender.com',
-    video: { src: '/proyectos/demo-agenda-consultorio-1min.mp4', poster: '/proyectos/demo-agenda-consultorio.jpg' },
-    pasos: [
-      {
-        numero: '1',
-        titulo: 'Situación inicial & Dolor',
-        descripcion: 'Un consultorio odontológico necesitaba una ficha por paciente que centralizara la obra social, los datos de contacto y el seguimiento de llamados, en vez de tenerlo repartido entre agenda y WhatsApp.',
-        icon: AlertCircle,
-        badgeClass: 'text-rose-400',
-        cardClass: 'bg-slate-950/70 border-slate-800/80 hover:border-slate-700'
-      },
-      {
-        numero: '2',
-        titulo: 'El Análisis de fondo',
-        descripcion: 'El foco estaba en el acceso rápido: desde la ficha del paciente, poder llamarlo, escribirle por WhatsApp o mandarle un correo sin buscar el número en otro lado.',
-        icon: Search,
-        badgeClass: 'text-amber-400',
-        cardClass: 'bg-slate-950/70 border-slate-800/80 hover:border-slate-700'
-      },
-      {
-        numero: '3',
-        titulo: 'Solución implementada',
-        descripcion: 'Desarrollamos un sistema de gestión integral de contactos con obra social, recordatorios de llamadas, adjuntos y accesos directos a WhatsApp, correo y compartir.',
-        icon: Cpu,
-        badgeClass: 'text-cyan-400',
-        cardClass: 'bg-slate-950/70 border-slate-800/80 hover:border-slate-700'
-      },
-      {
-        numero: '4',
-        titulo: 'Validación y pruebas rigurosas',
-        descripcion: 'Probado cargando pacientes con distintas obras sociales y adjuntos para confirmar que la ficha y los accesos directos funcionan correctamente en cada caso.',
-        icon: ShieldCheck,
-        badgeClass: 'text-sky-400',
-        cardClass: 'bg-slate-950/70 border-slate-800/80 hover:border-slate-700'
-      },
-      {
-        numero: '5',
-        titulo: 'El Resultado tangible',
-        descripcion: 'Toda la información de cada paciente —obra social, contacto y adjuntos— accesible desde una sola ficha, con contacto directo en un clic.',
-        icon: CheckCircle2,
-        badgeClass: 'text-emerald-400',
-        cardClass: 'bg-gradient-to-b from-slate-950/80 to-emerald-950/20 border-emerald-500/30 hover:border-emerald-500/50'
-      }
-    ]
-  }
+  // Hoy no hay casos publicados acá: los sistemas se muestran funcionando en Productos.
 ];
+
+// Sin casos publicados: la sección lleva a los sistemas que se muestran funcionando en Productos.
+const SISTEMAS = [
+  { id: 'mostrador-demo', titulo: 'Mostrador', linea: 'Chatbot con IA que atiende a tus clientes 24/7.' },
+  { id: 'punto-de-venta-demo', titulo: 'Punto de venta', linea: 'Caja, ventas, stock y reportes de cada sucursal.' },
+  { id: 'gestion-comercial-demo', titulo: 'Gestión comercial', linea: 'Caja, ventas, productos, cuentas corrientes y reportes.' },
+  { id: 'reservas-canchas-demo', titulo: 'Reservas de canchas', linea: 'Tus clientes eligen horario y reservan solos.' },
+  { id: 'catalogo-aberturas-demo', titulo: 'Catálogo de aberturas', linea: 'Fotos, medidas, stock y consultas por WhatsApp.' },
+];
+
+const SistemasEnProductos: React.FC = () => (
+  <section id="proyectos" className="py-5 sm:py-6 bg-transparent border-t border-slate-800/50">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-[11px] font-mono text-cyan-400 mb-1.5">
+        <Sparkles className="w-3.5 h-3.5" />
+        <span>Proyectos</span>
+      </div>
+      <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
+        Lo que <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-violet-400 bg-clip-text text-transparent">ya hicimos</span>
+      </h1>
+      <p className="mt-1.5 text-sm sm:text-base text-slate-300 leading-snug max-w-3xl">Sistemas reales que reemplazan planillas y tareas a mano. Tocá uno y miralo funcionando.</p>
+      <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {SISTEMAS.map((x) => (
+          <li key={x.id}>
+            <button type="button" onClick={() => irA(x.id, true, 'center')} className="w-full h-full text-left rounded-2xl border border-slate-800 bg-slate-900/70 p-5 hover:border-cyan-400/60 cursor-pointer">
+              <span className="block text-lg font-bold text-white">{x.titulo}</span>
+              <span className="mt-1 block text-sm text-slate-400">{x.linea}</span>
+              <span className="mt-3 inline-block text-sm font-semibold text-cyan-300">Ver el video →</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+);
 
 export const PortfolioSection: React.FC = () => {
   const [verPasos, setVerPasos] = useState(false);
-  const [selectedProjectId, setSelectedProjectId] = useState<string>(PROJECTS_DATA[0].id);
+  const [selectedProjectId, setSelectedProjectId] = useState<string>(PROJECTS_DATA[0]?.id ?? '');
 
   // El menú de arriba puede elegir un proyecto directamente.
   useEffect(() => {
@@ -108,6 +91,7 @@ export const PortfolioSection: React.FC = () => {
     return () => window.removeEventListener('seleccionar-proyecto', onSeleccionar);
   }, []);
 
+  if (!PROJECTS_DATA.length) return <SistemasEnProductos />;
   const activeProject = PROJECTS_DATA.find(p => p.id === selectedProjectId) || PROJECTS_DATA[0];
   const ActiveIcon = activeProject.icon;
 
