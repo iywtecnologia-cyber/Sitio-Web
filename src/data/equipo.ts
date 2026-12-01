@@ -59,9 +59,9 @@ export const FOUNDERS: Founder[] = [
   {
     name: 'Manuel A.',
     area: 'cofundadores',
-    role: 'Co-Fundador',
+    role: 'CEO y Co-Fundador',
     specialty: 'Técnico Superior en Seguridad Informática & QA',
-    badge: 'Ciberseguridad & QA',
+    badge: 'CEO · Ciberseguridad & QA',
     linkedin: 'https://www.linkedin.com/in/manuel-angiulli/',
     ubicacion: LUGARES.rosario,
     emoji: '👨‍💻',
