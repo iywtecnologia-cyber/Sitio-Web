@@ -36,6 +36,8 @@ export interface Founder {
   otrasAreas?: { area: AreaEquipo; badge: string }[];
   /** Opcional: de dónde es, para el mapamundi del equipo. */
   ubicacion?: Ubicacion;
+  /** Opcional: fundó la empresa aunque hoy trabaje en otra área (aparece entre los fundadores de la web). */
+  fundador?: boolean;
   /** Opcional: emoji que se muestra en el mapamundi mientras no haya foto. */
   emoji?: string;
   /** Opcional: foto (por ejemplo '/equipo/sofia.jpg' dentro de public/). Si está, reemplaza al emoji. */
@@ -66,10 +68,11 @@ export const FOUNDERS: Founder[] = [
   },
   {
     name: 'María Sofía Genta',
-    area: 'cofundadores',
-    role: 'Co-Fundadora',
+    area: 'qa',
+    role: 'Analista funcional y QA manual',
+    fundador: true,
     specialty: 'Técnica Superior en Análisis Funcional de Sistemas Informáticos & QA',
-    badge: 'Análisis Funcional & QA',
+    badge: 'Analista funcional y QA manual',
     corto: 'María Sofía Genta',
     linkedin: 'https://www.linkedin.com/in/mariiasof%C3%ADagenta/',
     ubicacion: LUGARES.rosario,

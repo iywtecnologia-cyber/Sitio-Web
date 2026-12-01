@@ -97,7 +97,7 @@ export const ASISTENTES: Asistente[] = [
     color: 'sky',
     degrade: 'from-sky-400 to-blue-500',
     rol: 'Te muestro sistemas que ya hicimos',
-    saludo: 'Te muestro sistemas que ya están funcionando. Decime tu rubro («consultorio», «comercio») y te enseño el más parecido.',
+    saludo: 'Te muestro sistemas que ya están funcionando. Decime tu rubro («comercio», «canchas») y te enseño el más parecido.',
     paginas: ['/proyectos'],
   },
   {
@@ -517,7 +517,7 @@ export function accionesDeAsistentes(ofrecer: (e: Enlace) => void): Accion[] {
       grupo: 'Proyectos',
       menu: 'Ver proyectos',
       titulo: 'Ver proyectos de {rubro}',
-      ejemplo: 'tienen algo para consultorios',
+      ejemplo: 'tienen algo para comercios',
       frases: ['proyectos de {rubro}', 'tienen algo para {rubro}', 'ver proyectos', 'qué hicieron', 'ejemplos'],
       parametros: [{ nombre: 'rubro', libre: true, completo: true, memorizable: false }],
       ejecutar: (p: Parametros) => {
@@ -526,7 +526,7 @@ export function accionesDeAsistentes(ofrecer: (e: Enlace) => void): Accion[] {
           window.setTimeout(() => window.dispatchEvent(new CustomEvent('seleccionar-proyecto', { detail: id })), 300);
           mostrar('proyectos', 'proyectos', 'Este es');
         };
-        // Los dos que mostramos: Mostrador (chatbot) y la Agenda del consultorio.
+        // Mostrador (chatbot) y los sistemas que se muestran en Productos.
         const verMostrador = () => {
           irA('mostrador-demo', true, 'center');
           mostrar('proyectos', 'mostrador-demo', 'Mostrador');
@@ -542,11 +542,11 @@ export function accionesDeAsistentes(ofrecer: (e: Enlace) => void): Accion[] {
           return `Tenemos **${hit.title}** (${hit.category}). Tocalo para verlo.`;
         }
         ofrecer({ texto: 'Ver Mostrador', alHacer: verMostrador });
-        PROJECTS_DATA.forEach((x) => ofrecer({ texto: `Ver ${x.title.split(':')[0].replace('Agenda Odontológica', 'Agenda de consultorio')}`, alHacer: () => verProyecto(x.id) }));
+        PROJECTS_DATA.forEach((x) => ofrecer({ texto: `Ver ${x.title.split(':')[0]}`, alHacer: () => verProyecto(x.id) }));
         return (
           'Estos son nuestros proyectos funcionando:\n' +
           '• **Mostrador**: un chatbot con IA que atiende a los clientes de tu negocio 24/7 con tu información (precios, horarios, productos).\n' +
-          '• **Agenda de consultorio**: la ficha de cada paciente con obra social, adjuntos y contacto directo por WhatsApp, llamada o correo.\n' +
+          '• **Punto de venta, gestión comercial, reservas de canchas y catálogo**: sistemas a medida con Golondrina Automatización integrada (en Productos).\n' +
           'Elegí cuál querés ver.'
         ) + (t ? '\nPara tu rubro todavía no tenemos uno publicado: lo armamos a medida.' : '');
       },
@@ -568,7 +568,7 @@ export function accionesDeAsistentes(ofrecer: (e: Enlace) => void): Accion[] {
           el.classList.add('asistente-senalado');
           window.setTimeout(() => el.classList.remove('asistente-senalado'), 4500);
         });
-        const f = FOUNDERS.filter((x) => x.area === 'cofundadores');
+        const f = FOUNDERS.filter((x) => x.area === 'cofundadores' || x.fundador);
         f.forEach((x) => x.linkedin && ofrecer({ texto: `LinkedIn de ${x.name}`, href: x.linkedin }));
         return `Nacimos en Rosario y hoy somos ${FOUNDERS.length} personas trabajando en remoto desde todo LATAM.\nNos fundaron ${f.map((x) => x.name).join(' y ')}.`;
       },

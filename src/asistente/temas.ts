@@ -270,7 +270,7 @@ export const TEMAS: Tema[] = [
       ex('trabajo', 1), ex('trabajos', 2), fr('puedo ver', 3),
     ],
     respuesta:
-      'Mirá nuestros desarrollos en la sección Proyectos: agenda odontológica con fichas de pacientes y obra social, sistema de kiosco, control de ingresos y gastos y salón de eventos. La agenda la podés probar en vivo acá: https://agendaodontologica-9is7.onrender.com',
+      'Mirá nuestros sistemas funcionando en la sección Productos: Mostrador (chatbot con IA), punto de venta, gestión comercial, reservas de canchas y catálogo de aberturas, cada uno con su video.',
     seccion: 'proyectos',
     whatsapp: 'Hola tecnoros.ar, vi sus proyectos y quiero hacer una consulta.',
     relacionados: ['diagnostico', 'precio', 'persona'],
