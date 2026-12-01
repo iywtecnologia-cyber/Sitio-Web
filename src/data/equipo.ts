@@ -87,14 +87,6 @@ export const FOUNDERS: Founder[] = [
     linkedin: 'https://www.linkedin.com/in/esteban-menin-31928a259/',
   },
   {
-    name: 'Sebastián Gabriel Sosa',
-    area: 'electronica',
-    role: 'Se sumó al equipo',
-    specialty: 'Técnico Electrónico',
-    badge: 'Electrónica & Desarrollo',
-    linkedin: 'https://www.linkedin.com/in/sebastinsosa/',
-  },
-  {
     name: 'Ulises Pan',
     area: 'fullstack',
     role: 'Se sumó al equipo',
@@ -292,14 +284,6 @@ export const FOUNDERS: Founder[] = [
     linkedin: 'https://www.linkedin.com/in/juan-pablo-bortol/',
   },
   {
-    name: 'Guillermo Cuenya',
-    area: 'qa',
-    role: 'Se sumó al equipo',
-    specialty: 'Ingeniero en Telecomunicaciones · QA Automation y DevOps',
-    badge: 'QA Analyst | DevOps | Ing. en Telecomunicaciones',
-    linkedin: 'https://www.linkedin.com/in/guillermoadriancuenya/',
-  },
-  {
     name: 'Daniela Ávalos',
     area: 'disenografico',
     role: 'Se sumó al equipo',
@@ -322,23 +306,6 @@ export const FOUNDERS: Founder[] = [
     role: 'Se sumó al equipo',
     specialty: 'Ventas',
     badge: 'Ventas',
-  },
-  {
-    name: 'Lucas Casco',
-    area: 'qa',
-    role: 'Se sumó al equipo',
-    specialty: 'QA',
-    badge: 'QA Analyst',
-    linkedin: 'https://www.linkedin.com/in/lucas-s-casco/',
-    otrasAreas: [{ area: 'frontend', badge: 'Frontend Developer' }],
-  },
-  {
-    name: 'Leandro Sosa',
-    area: 'redes',
-    role: 'Se sumó al equipo',
-    specialty: 'Redes sociales',
-    badge: 'Redes sociales',
-    linkedin: 'https://www.linkedin.com/in/leandro-sosa/',
   },
   {
     name: 'Nicolas Diaz',
@@ -368,14 +335,6 @@ export const FOUNDERS: Founder[] = [
     specialty: 'Ingeniera · Mejora continua',
     badge: 'Ing. · Mejora continua',
     linkedin: 'https://www.linkedin.com/in/edianny-castillo/',
-  },
-  {
-    name: 'Julian Mansilla',
-    area: 'disenografico',
-    role: 'Se sumó al equipo',
-    specialty: 'Diseño gráfico',
-    badge: 'Diseñador gráfico',
-    linkedin: 'https://www.linkedin.com/in/julianmansilla/',
   },
   {
     name: 'Agustín Chazarreta Cruz',
