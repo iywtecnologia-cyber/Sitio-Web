@@ -253,13 +253,13 @@
   /* Hero: núcleo y seis nodos */
   try{
     var g=viewer(hero,10.5);g.rotation.x=0.25;
-    var blue=new T.MeshStandardMaterial({color:0x0F62FE,flatShading:true,roughness:0.5});
+    var blue=new T.MeshStandardMaterial({color:0x2447F9,flatShading:true,roughness:0.5});
     g.add(new T.Mesh(new T.IcosahedronGeometry(0.8,0),blue));
     g.add(new T.LineSegments(new T.WireframeGeometry(new T.IcosahedronGeometry(1.5,1)),tmat(new T.LineBasicMaterial(),'--ink')));
-    var nodeM=tmat(new T.MeshStandardMaterial({flatShading:true,roughness:0.6}),'--ink'),lineM=tmat(new T.LineBasicMaterial(),'--muted');
+    var liveM=tmat(new T.MeshStandardMaterial({flatShading:true,roughness:0.5}),'--live'),nodeM=tmat(new T.MeshStandardMaterial({flatShading:true,roughness:0.6}),'--ink'),lineM=tmat(new T.LineBasicMaterial(),'--muted');
     for(var i=0;i<6;i++){
       var a=i/6*Math.PI*2,y=(i%2?0.9:-0.9),p=new T.Vector3(Math.cos(a)*2.7,y,Math.sin(a)*2.7);
-      var n=new T.Mesh(new T.BoxGeometry(0.42,0.42,0.42),i%3===0?blue:nodeM);n.position.copy(p);n.rotation.set(a,a,0);g.add(n);
+      var n=new T.Mesh(new T.BoxGeometry(0.42,0.42,0.42),i%3===0?liveM:nodeM);n.position.copy(p);n.rotation.set(a,a,0);g.add(n);
       g.add(new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(0,0,0),p]),lineM));
     }
   }catch(e){fallback(hero)}
@@ -268,7 +268,7 @@
   try{
     var rg=viewer(rob,8),root=new T.Group();root.position.y=-1.1;rg.add(root);rg.rotation.y=-0.6;
     var M={body:new T.MeshStandardMaterial({color:0xA8A8A8,roughness:0.6}),dark:new T.MeshStandardMaterial({color:0x393939,roughness:0.8}),
-           blue:new T.MeshStandardMaterial({color:0x0F62FE,roughness:0.5}),light:new T.MeshStandardMaterial({color:0xDDE1E6,roughness:0.7}),
+           blue:new T.MeshStandardMaterial({color:0x2447F9,roughness:0.5}),light:new T.MeshStandardMaterial({color:0xDDE1E6,roughness:0.7}),
            crate:new T.MeshStandardMaterial({color:0xC89B5A,roughness:0.9}),plant:new T.MeshStandardMaterial({color:0x3F7D3A,roughness:0.9,flatShading:true}),lamp:new T.MeshStandardMaterial({color:0xFFF3C4,emissive:0xFFE08A,emissiveIntensity:0.8})};
     function add(geo,mat,x,y,z,rx,rz){var m=new T.Mesh(geo,mat);m.position.set(x,y,z);if(rx)m.rotation.x=rx;if(rz)m.rotation.z=rz;m.castShadow=true;m.receiveShadow=true;root.add(m);return m}
     /* sombras, fondo y base según el lugar de trabajo */
@@ -364,7 +364,7 @@
       o.position.set(x,0.95,z);fn(o,m,lm);root.add(o);st.push({obj:o,mats:[m,lm]});
     });
     paint3d=function(){st.forEach(function(s,j){
-      var c=j===cur?'#0F62FE':K.tok('--muted');
+      var c=j===cur?'#2447F9':K.tok('--muted');
       s.mats.forEach(function(m){m.color.set(c)});s.obj.scale.setScalar(j===cur?1.4:1);
     })};
     K.hooks.push(paint3d);
