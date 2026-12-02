@@ -354,6 +354,7 @@ nav a.cur{color:#FFFFFF;border-bottom-color:#0F62FE}
 @media (max-width:520px){.cards.four{grid-template-columns:minmax(0,1fr)}}
 
 /* Bloques comerciales */
+.pct{font-family:var(--display);font-size:1.9rem;font-weight:600;color:var(--petrol);line-height:1}
 .out strong.big{font-size:2rem;font-weight:300;line-height:1.15}
 .panel input[type=range]{height:28px}
 footer nav{display:flex;flex-direction:column;gap:8px;white-space:normal;overflow:visible;font-size:inherit}
@@ -794,7 +795,8 @@ footer .wrap.legal{display:flex;justify-content:space-between;gap:12px;flex-wrap
           <label>Costo por hora de esa persona, en pesos
             <input type="number" id="ah-c" min="0" max="9999999" step="500" value="8000">
           </label>
-          <label>Parte de ese trabajo que se podría automatizar: <span id="ah-av"></span>
+          <label>Parte de ese trabajo que se podría automatizar
+            <output class="pct" id="ah-av" for="ah-a">50 %</output>
             <input type="range" id="ah-a" min="10" max="90" step="5" value="50">
           </label>
         </div>

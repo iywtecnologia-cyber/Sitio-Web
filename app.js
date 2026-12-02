@@ -430,7 +430,13 @@
       +'<span>Es el tiempo que tu equipo podría dedicar a otra cosa.</span>'
       +'<div style="display:flex;justify-content:space-between;gap:12px;border-top:1px dashed var(--line);padding-top:8px"><span>Valor de esas horas por mes</span><strong>'+pesos(mes)+'</strong></div>'
       +'<div style="display:flex;justify-content:space-between;gap:12px"><span>Valor por año</span><strong>'+pesos(mes*12)+'</strong></div>';
-    $('ah-wa').href=WA+encodeURIComponent('Hola, tecnoros. Usé la calculadora del sitio: '+p+' personas, '+h+' horas por semana cada una, '+a+' % automatizable. Estimación: '+Math.round(horas)+' horas por mes. Quiero un diagnóstico.');
+    $('ah-wa').href=WA+encodeURIComponent('Hola, tecnoros. Hice este cálculo en el sitio:'
+      +'\n- Personas con tareas repetitivas: '+p
+      +'\n- Horas por semana cada una: '+h
+      +'\n- Costo por hora: '+pesos(c)
+      +'\n- Parte automatizable: '+a+' %'
+      +'\nResultado estimado: '+Math.round(horas)+' horas por mes, que valen '+pesos(mes)+' por mes y '+pesos(mes*12)+' por año.'
+      +'\nQuiero un diagnóstico.');
   }
   ['ah-p','ah-h','ah-c','ah-a'].forEach(function(id){$(id).addEventListener('input',ahorro)});
   ['ah-p','ah-h','ah-c'].forEach(function(id){$(id).addEventListener('change',function(){var e=$(id);e.value=num(id,+e.min,+e.max);ahorro()})});

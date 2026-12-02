@@ -4,6 +4,6 @@
   "version": "1.0.0",
   "description": "Sitio de tecnoros.ar: una sola página estática (index.html).",
   "scripts": {
-    "build": "rm -rf dist && mkdir -p dist && cp index.html dist/index.html && cp index.html dist/404.html && cp og-image.png app.js theme.js three.min.js dist/"
+    "build": "node build.js"
   }
 }
