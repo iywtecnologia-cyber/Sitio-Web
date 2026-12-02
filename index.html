@@ -358,6 +358,10 @@ nav a.cur{color:#FFFFFF;border-bottom-color:#2447F9}
 @media (max-width:520px){.cards.four{grid-template-columns:minmax(0,1fr)}}
 
 /* TecnoRos Agro */
+.agro-wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.9fr);gap:28px;align-items:center;width:100%}
+.agro-txt{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.agro-video{width:100%;max-width:300px;justify-self:center;aspect-ratio:9/16;background:#07121F;border-radius:14px;border:2px solid #2E7D4F;display:block}
+@media (max-width:760px){.agro-wrap{grid-template-columns:minmax(0,1fr)}.agro-video{max-width:260px}}
 .card.agro{background:var(--surface);border:2px solid #2E7D4F}
 .card.agro .tag{color:#1F6B3F;font-weight:600}
 .card.agro h3{font-family:var(--display);font-size:1.5rem}
@@ -897,12 +901,20 @@ main{overflow-x:clip}
         <article class="card agro" style="grid-column:1/-1">
           <span class="state">Acceso anticipado</span>
           <span class="tag">TecnoRos Agro</span>
-          <h3>Maquinaria agrícola y su traslado, en una sola plataforma</h3>
-          <p class="muted">TecnoRos Agro conecta la compra, la venta y el alquiler de maquinaria agrícola con la gestión del traslado. Productores y concesionarias exploran equipos, consultan sus condiciones y negocian desde un mismo lugar.</p>
-          <p class="muted">Cuando cierran el acuerdo, piden cotizaciones de transporte con los datos del equipo ya cargados y siguen la operación desde su mesa de trabajo.</p>
-          <div class="cta">
-            <button class="btn" type="button" data-demo="agro">Probar la demo</button>
-            <a class="btn alt" href="https://wa.me/5491125079568?text=Hola%2C%20tecnoros.%20Quiero%20acceso%20anticipado%20a%20TecnoRos%20Agro." target="_blank" rel="noopener">Pedir acceso anticipado</a>
+          <div class="agro-wrap">
+            <div class="agro-txt">
+              <h3>Maquinaria agrícola y su traslado, en una sola plataforma</h3>
+              <p class="muted">TecnoRos Agro conecta la compra, la venta y el alquiler de maquinaria agrícola con la gestión del traslado. Productores y concesionarias exploran equipos, consultan sus condiciones y negocian desde un mismo lugar.</p>
+              <p class="muted">Cuando cierran el acuerdo, piden cotizaciones de transporte con los datos del equipo ya cargados y siguen la operación desde su mesa de trabajo.</p>
+              <div class="cta">
+                <button class="btn" type="button" data-demo="agro">Probar la demo</button>
+                <a class="btn alt" href="https://wa.me/5491125079568?text=Hola%2C%20tecnoros.%20Quiero%20acceso%20anticipado%20a%20TecnoRos%20Agro." target="_blank" rel="noopener">Pedir acceso anticipado</a>
+              </div>
+            </div>
+            <video class="agro-video" controls playsinline preload="none" poster="tecnoros-agro-poster.jpg" aria-label="Video de presentación de TecnoRos Agro">
+              <source src="tecnoros-agro.mp4" type="video/mp4">
+              Tu navegador no puede reproducir este video.
+            </video>
           </div>
         </article>
         <article class="card xc" style="grid-column:1/-1">
