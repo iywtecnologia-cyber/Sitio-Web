@@ -465,3 +465,82 @@
     try{window.print()}catch(e){fe.textContent='Usá Ctrl + P para imprimir o guardar como PDF.'}
   });
 })();
+
+/* Vista previa de TERO Security (simulación con datos ficticios) */
+(function(){
+  var view=document.getElementById('te-view'),nav=document.getElementById('te-nav');
+  if(!view)return;
+  var SEV={alta:['bad','Alta'],media:['warn','Media'],baja:['ok','Baja']};
+  var alerts=[
+    {id:1,sev:'alta',t:'Muchos intentos fallidos de inicio de sesión desde una misma dirección',src:'Servidor de correo',est:'abierta'},
+    {id:2,sev:'media',t:'Inicio de sesión fuera del horario habitual',src:'PC de administración',est:'abierta'},
+    {id:3,sev:'baja',t:'Equipo sin reportar desde hace 24 horas',src:'Notebook de ventas',est:'abierta'}];
+  var pool=[
+    ['alta','Archivo sospechoso bloqueado antes de ejecutarse','PC de recepción'],
+    ['media','Escaneo de puertos desde una dirección externa','Router de la oficina'],
+    ['alta','Envío masivo de correo desde una cuenta interna','Servidor de correo'],
+    ['baja','Usuario nuevo creado con permisos de administrador','Servidor de archivos']];
+  var vulns=[
+    {id:'VUL-001',sev:'alta',t:'Sistema operativo sin actualizaciones de seguridad',src:'PC de administración',ok:false},
+    {id:'VUL-002',sev:'alta',t:'Acceso remoto expuesto a internet sin segundo factor',src:'Servidor de archivos',ok:false},
+    {id:'VUL-003',sev:'media',t:'Contraseña por defecto en un equipo de red',src:'Router de la oficina',ok:false},
+    {id:'VUL-004',sev:'baja',t:'Certificado del sitio interno próximo a vencer',src:'Intranet',ok:false}];
+  var cases=[],seq=3,nc=0,np=0,cur='panel';
+  function pill(s){return '<span class="pill '+SEV[s][0]+'">'+SEV[s][1]+'</span>'}
+  function open(){return alerts.filter(function(a){return a.est==='abierta'})}
+  function pend(){return vulns.filter(function(v){return !v.ok})}
+  function activos(){return cases.filter(function(c){return !c.cerrado})}
+  function controls(){
+    return [['Copias de seguridad verificadas',true],['Registro de eventos centralizado',true],['Equipos con protección activa',true],
+      ['Vulnerabilidades altas corregidas',!pend().some(function(v){return v.sev==='alta'})],
+      ['Alertas altas con caso asignado',!open().some(function(a){return a.sev==='alta'})],
+      ['Sin alertas abiertas sin revisar',open().length===0]];
+  }
+  function tabla(head,rows,label){
+    return '<div class="scroll" tabindex="0" role="region" aria-label="'+label+'"><table class="tbl"><thead><tr>'+head.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
+  }
+  var V={
+    panel:function(){
+      var alta=open().some(function(a){return a.sev==='alta'})||pend().some(function(v){return v.sev==='alta'});
+      var niv=alta?['bad','Riesgo alto']:(open().length||pend().length)?['warn','Riesgo medio']:['ok','Riesgo bajo'];
+      return '<span class="pill '+niv[0]+'">'+niv[1]+'</span>'
+        +'<div class="kpis"><div class="kpi"><b>'+open().length+'</b><span>Alertas abiertas</span></div><div class="kpi"><b>'+pend().length+'</b><span>Vulnerabilidades pendientes</span></div><div class="kpi"><b>'+activos().length+'</b><span>Casos en curso</span></div><div class="kpi"><b>24</b><span>Equipos monitoreados</span></div></div>'
+        +'<h3 class="th">Últimos eventos</h3>'
+        +tabla(['Severidad','Evento','Origen','Estado'],alerts.slice().reverse().slice(0,5).map(function(a){return '<tr><td>'+pill(a.sev)+'</td><td>'+a.t+'</td><td class="mut">'+a.src+'</td><td class="mut">'+a.est+'</td></tr>'}),'Últimos eventos');
+    },
+    alertas:function(){
+      return '<h3 class="th">Alertas</h3>'+tabla(['Severidad','Alerta','Origen','Estado','Acciones'],alerts.slice().reverse().map(function(a){
+        var act=a.est==='abierta'?'<div class="acts"><button class="chip" type="button" data-act="caso" data-id="'+a.id+'">Abrir caso</button><button class="chip" type="button" data-act="desc" data-id="'+a.id+'">Descartar</button></div>':'<span class="mut">Sin acciones</span>';
+        return '<tr><td>'+pill(a.sev)+'</td><td>'+a.t+'</td><td class="mut">'+a.src+'</td><td class="mut">'+a.est+'</td><td>'+act+'</td></tr>'}),'Alertas');
+    },
+    vulns:function(){
+      return '<h3 class="th">Vulnerabilidades detectadas</h3>'+tabla(['Código','Severidad','Vulnerabilidad','Equipo','Estado'],vulns.map(function(v){
+        return '<tr><td class="mut">'+v.id+'</td><td>'+pill(v.sev)+'</td><td>'+v.t+'</td><td class="mut">'+v.src+'</td><td>'+(v.ok?'<span class="pill ok">Corregida</span>':'<button class="chip" type="button" data-act="fix" data-id="'+v.id+'">Marcar corregida</button>')+'</td></tr>'}),'Vulnerabilidades');
+    },
+    casos:function(){
+      if(!cases.length)return '<h3 class="th">Casos</h3><p class="mut">Todavía no hay casos. Abrí uno desde una alerta para hacerle seguimiento.</p>';
+      return '<h3 class="th">Casos</h3>'+tabla(['Caso','Alerta de origen','Severidad','Estado'],cases.slice().reverse().map(function(c){
+        return '<tr><td class="mut">CASO-'+('00'+c.n).slice(-3)+'</td><td>'+c.t+'</td><td>'+pill(c.sev)+'</td><td>'+(c.cerrado?'<span class="pill ok">Cerrado</span>':'<button class="chip" type="button" data-act="cerrar" data-id="'+c.n+'">Cerrar caso</button>')+'</td></tr>'}),'Casos');
+    },
+    reporte:function(){
+      var cs=controls(),ok=cs.filter(function(c){return c[1]}).length,pc=Math.round(ok/cs.length*100);
+      return '<h3 class="th">Reporte de cumplimiento</h3><div class="kpis"><div class="kpi"><b>'+pc+' %</b><span>Controles cumplidos</span></div><div class="kpi"><b>'+ok+' de '+cs.length+'</b><span>Controles revisados</span></div></div><div class="meter"><i style="width:'+pc+'%"></i></div>'
+        +tabla(['Control','Estado'],cs.map(function(c){return '<tr><td>'+c[0]+'</td><td>'+(c[1]?'<span class="pill ok">Cumple</span>':'<span class="pill warn">Pendiente</span>')+'</td></tr>'}),'Controles de cumplimiento');
+    }};
+  function show(v){
+    cur=v;[].slice.call(nav.children).forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===v?'true':'false')});
+    view.innerHTML=V[v]();
+  }
+  nav.addEventListener('click',function(e){var v=e.target.getAttribute('data-v');if(v)show(v)});
+  document.getElementById('te-sim').addEventListener('click',function(){
+    var p=pool[np%pool.length];np++;seq++;alerts.push({id:seq,sev:p[0],t:p[1],src:p[2],est:'abierta'});show('alertas');
+  });
+  view.addEventListener('click',function(e){
+    var act=e.target.getAttribute('data-act'),id=e.target.getAttribute('data-id');if(!act)return;
+    if(act==='caso'||act==='desc'){var a=alerts.filter(function(x){return x.id===+id})[0];if(!a)return;
+      if(act==='caso'){nc++;cases.push({n:nc,t:a.t,sev:a.sev,aid:a.id,cerrado:false});a.est='en caso';show('casos')}else{a.est='descartada';show('alertas')}}
+    if(act==='fix'){vulns.forEach(function(v){if(v.id===id)v.ok=true});show('vulns')}
+    if(act==='cerrar'){cases.forEach(function(c){if(c.n===+id){c.cerrado=true;alerts.forEach(function(a){if(a.id===c.aid)a.est='resuelta'})}});show('casos')}
+  });
+  show('panel');
+})();

@@ -357,6 +357,34 @@ nav a.cur{color:#FFFFFF;border-bottom-color:#0F62FE}
 @media (max-width:860px){.hact{padding-right:12px}}
 @media (max-width:520px){.cards.four{grid-template-columns:minmax(0,1fr)}}
 
+/* Vista previa de TERO Security */
+.tero{grid-column:1/-1;background:#161616;color:#F4F4F4;display:flex;flex-direction:column;gap:0!important;border:1px solid #393939}
+.tero-bar{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid #393939}
+.tero-bar strong{font-size:1.05rem}
+.tero-bar span{color:#C6C6C6;font-family:var(--mono);font-size:.78rem;margin-right:auto}
+.tero .chip{border-color:#78A9FF;color:#78A9FF;background:transparent}
+.tero .chip:hover{background:#262626}
+.tero-nav{display:flex;flex-wrap:wrap;border-bottom:1px solid #393939}
+.tero-nav button{font:inherit;font-size:.875rem;background:transparent;color:#C6C6C6;border:0;border-bottom:2px solid transparent;padding:11px 16px;cursor:pointer}
+.tero-nav button:hover{background:#262626;color:#FFFFFF}
+.tero-nav button[aria-pressed="true"]{color:#FFFFFF;border-bottom-color:#0F62FE;font-weight:600}
+.tero-view{padding:18px;display:flex;flex-direction:column;gap:16px;min-height:300px}
+.tero .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tero .kpi{background:#262626;padding:14px;display:flex;flex-direction:column;gap:4px}
+.tero .kpi b{font-family:var(--display);font-size:2rem;font-weight:300;line-height:1}
+.tero .kpi span{color:#C6C6C6;font-size:.82rem}
+.tero .th{margin:0;font-size:.95rem;font-weight:600}
+.tero .tbl th,.tero .tbl td{border-bottom-color:#393939;vertical-align:top}
+.tero .tbl th{color:#C6C6C6;font-weight:500;font-size:.82rem}
+.tero .ok{color:#6FD39B}.tero .warn{color:#F1C21B}.tero .bad{color:#FF8A80}
+.tero .pill{white-space:nowrap}
+.tero .mut{color:#C6C6C6}
+.tero .acts{display:flex;gap:6px;flex-wrap:wrap}
+.tero .acts .chip{font-size:.8rem;padding:5px 10px}
+.tero .meter{background:#393939}
+.tero :focus-visible{outline-color:#FFFFFF}
+@media (max-width:860px){.tero .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.tero-view{padding:14px}}
+
 /* Bloques comerciales */
 .pct{font-family:var(--display);font-size:1.9rem;font-weight:600;color:var(--petrol);line-height:1}
 .out strong.big{font-size:2rem;font-weight:300;line-height:1.15}
@@ -611,12 +639,13 @@ footer .wrap.legal{display:flex;justify-content:space-between;gap:12px;flex-wrap
           <span class="state">En desarrollo</span>
           <span class="tag">TERO Security</span>
           <h3>Plataforma de ciberseguridad para empresas</h3>
+          <p class="muted">Reúne en un solo panel las alertas, las vulnerabilidades, los casos y los reportes de cumplimiento. Se instala en la infraestructura de tu empresa y corre en Windows, Linux y Mac.</p>
           <p class="muted">Está en desarrollo y pruebas de laboratorio. Precios previstos:</p>
           <div class="price">
             <div><span>Implementación</span><span>USD 300</span></div>
             <div><span>Servicio mensual</span><span>USD 250</span></div>
           </div>
-          <button class="try" type="button" data-demo="seg">Mientras tanto, probá el chequeo de seguridad</button>
+          <button class="try" type="button" data-demo="tero">Ver la vista previa de TERO Security</button>
         </article>
       </div>
     </div>
@@ -639,6 +668,7 @@ footer .wrap.legal{display:flex;justify-content:space-between;gap:12px;flex-wrap
         <button role="tab" type="button" data-d="seg" aria-selected="false">Seguridad</button>
         <button role="tab" type="button" data-d="robot" aria-selected="false">Robot</button>
         <button role="tab" type="button" data-d="ml" aria-selected="false">Predicción</button>
+        <button role="tab" type="button" data-d="tero" aria-selected="false">TERO Security</button>
       </div>
 
       <div class="panel" id="d-chat" role="tabpanel">
@@ -777,6 +807,25 @@ footer .wrap.legal{display:flex;justify-content:space-between;gap:12px;flex-wrap
           <div class="out" id="ml-out"></div>
         </div>
         <p class="note">Demo: tendencia lineal sobre seis datos. Línea continua: ventas cargadas. Línea punteada: proyección. Un modelo real usa más historia, estacionalidad y otras variables.</p>
+      </div>
+
+      <div class="panel" id="d-tero" role="tabpanel" hidden>
+        <div class="tero">
+          <div class="tero-bar">
+            <strong>TERO Security</strong>
+            <span>Empresa Demo · vista previa</span>
+            <button class="chip" id="te-sim" type="button">Simular un incidente</button>
+          </div>
+          <div class="tero-nav" id="te-nav" role="group" aria-label="Secciones de TERO Security">
+            <button type="button" data-v="panel">Panel</button>
+            <button type="button" data-v="alertas">Alertas</button>
+            <button type="button" data-v="vulns">Vulnerabilidades</button>
+            <button type="button" data-v="casos">Casos</button>
+            <button type="button" data-v="reporte">Cumplimiento</button>
+          </div>
+          <div class="tero-view" id="te-view" aria-live="polite"></div>
+        </div>
+        <p class="note">Vista previa simulada con datos ficticios de una empresa inventada. TERO Security está en desarrollo y la interfaz final puede cambiar.</p>
       </div>
     </div>
   </section>
