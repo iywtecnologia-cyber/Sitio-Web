@@ -335,6 +335,9 @@ section,#pedido,#inicio{scroll-margin-top:64px}
 }
 
 /* Mejoras: salto, tema, sección activa, rubros, preguntas */
+.crm-link{color:#B4C2D1;text-decoration:none;font-size:.875rem;white-space:nowrap;padding:6px 2px;border-bottom:2px solid transparent}
+.crm-link:hover{color:#FFFFFF;border-bottom-color:#3BE0CC}
+@media (max-width:860px){.crm-link{display:none}}
 .skip{position:absolute;left:-9999px;top:0;background:#2447F9;color:#fff;padding:10px 14px;z-index:20}
 .skip:focus{left:8px;top:8px}
 .hact{display:flex;align-items:center;gap:10px;align-self:stretch}
@@ -481,7 +484,7 @@ footer .wrap.legal{padding-bottom:56px}
 .top:hover{background:var(--line)}
 .mbar{display:none}
 footer{background:var(--surface);color:var(--muted);padding:48px 0 28px;font-size:.92rem}
-footer .wrap.foot{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1fr);gap:32px;align-items:start}
+footer .wrap.foot{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.7fr) minmax(0,.7fr) minmax(0,1fr);gap:28px;align-items:start}
 footer .foot>*{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 footer strong{color:var(--ink)}
 .fbrand{font-size:1.1rem}
@@ -745,7 +748,7 @@ main{overflow-x:clip}
       <a href="#nosotros">Quiénes somos</a>
       <a href="#contacto">Contacto</a>
     </nav>
-    <div class="hact"><button class="tbtn" id="tema" type="button">Modo oscuro</button><a class="hbtn" href="#diagnostico">Diagnóstico gratis</a></div>
+    <div class="hact"><a class="crm-link" href="https://crm.tecnoros.ar/login">Ingresar</a><button class="tbtn" id="tema" type="button">Modo oscuro</button><a class="hbtn" href="#diagnostico">Diagnóstico gratis</a></div>
   </div>
 </header>
 
@@ -1410,6 +1413,11 @@ main{overflow-x:clip}
       <a href="#metodo">Cómo trabajamos</a>
       <a href="#faq">Preguntas frecuentes</a>
     </nav>
+    <div class="fcol">
+      <strong>Equipo</strong>
+      <a href="https://crm.tecnoros.ar/login">Ingresar al CRM</a>
+      <a href="https://crm.tecnoros.ar/registro">Registrarse</a>
+    </div>
     <div class="fcol">
       <strong>Contacto</strong>
       <a href="https://wa.me/5491125079568" target="_blank" rel="noopener">WhatsApp +54 9 11 2507-9568</a>

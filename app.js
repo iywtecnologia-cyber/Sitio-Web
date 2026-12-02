@@ -21,11 +21,31 @@
     estado.textContent='Marcá al menos una opción para armar el pedido.';
     document.getElementById('t1').focus();return true;
   }
-  document.getElementById('wa-pedido').addEventListener('click',function(e){if(falta())e.preventDefault()});
+  var CRM='https://crm.tecnoros.ar/api/lead', ultimoLead='';
+  function enviarLead(){
+    var sel=[].slice.call(form.querySelectorAll('input[type=checkbox]:checked')).map(function(c){return c.value});
+    var lead={
+      name: document.getElementById('nombre').value.trim(),
+      rubro: rubro.value.trim(),
+      size: document.getElementById('tam').value,
+      deadline: document.getElementById('plazo').value,
+      services: sel,
+      message: '',
+      source: 'sitio-diagnostico'
+    };
+    var clave=JSON.stringify(lead);
+    if(clave===ultimoLead) return;        // no mandar dos veces el mismo lead
+    ultimoLead=clave;
+    try{
+      fetch(CRM,{method:'POST',headers:{'Content-Type':'application/json'},body:clave,keepalive:true}).catch(function(){});
+    }catch(e){}                            // si falla, no pasa nada: el WhatsApp sigue
+  }
+  document.getElementById('wa-pedido').addEventListener('click',function(e){if(falta()){e.preventDefault();return}enviarLead();});
   form.addEventListener('input',pintar);
   form.addEventListener('submit',function(e){
     e.preventDefault();
     if(falta())return;
+    enviarLead();
     var t=texto();
     function ok(){estado.textContent='Pedido copiado. Pegalo en tu mensaje.'}
     function manual(){
