@@ -405,7 +405,8 @@
     presu:['Automatización de presupuestos','El presupuesto se arma con tu lista de precios y sale listo para enviar.','presu','Probar el presupuesto'],
     stock:['Sensores y alertas','Te avisa cuando el stock baja o un equipo sale de rango, antes de que sea un problema.','sens','Probar sensores y alertas'],
     seg:['Evaluación de ciberseguridad','Revisamos qué tan expuesta está tu empresa y por dónde conviene empezar a protegerla.','seg','Hacer el chequeo rápido'],
-    fisica:['Robótica a medida','Diseñamos un robot o equipo para esa tarea puntual de tu planta, depósito o campo.','robot','Diseñar un robot']};
+    fisica:['Robótica a medida','Diseñamos un robot o equipo para esa tarea puntual de tu planta, depósito o campo.','robot','Diseñar un robot'],
+    cambio:['Xcambios, plataforma para casas de cambio','Tus clientes cotizan, operan dentro de tus límites y siguen cada envío de punta a punta.','xc','Probar gratis la demo']};
   var gq=$('g-q'),go=$('g-out');
   function guia(k){
     [].slice.call(gq.children).forEach(function(b){var on=b.getAttribute('data-k')===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
@@ -578,4 +579,52 @@
   $('cj-hab').addEventListener('click',clic);$('cj-raro').addEventListener('click',clic);
   $('cj-reset').addEventListener('click',reset);
   reset();
+})();
+
+/* Xcambios: prueba limitada con datos simulados (sin dinero ni cotizaciones reales) */
+(function(){
+  function $(id){return document.getElementById(id)}
+  if(!$('xc-ruta'))return;
+  var LIM=3,COM=0.015;
+  var R={'ARS-BOB':{de:'ARS',a:'BOB',tasa:0.0072,min:20000,max:10000000},
+         'BOB-ARS':{de:'BOB',a:'ARS',tasa:135,min:150,max:70000},
+         'ARS-USD':{de:'ARS',a:'USD',tasa:0.00068,min:20000,max:10000000}};
+  var EST=['Creada','Pago recibido','Enviada','Completada'],ops=[],n=0;
+  function f(v,m){return v.toLocaleString('es-AR',{minimumFractionDigits:m==='ARS'?0:2,maximumFractionDigits:m==='ARS'?0:2})+' '+m}
+  function calc(){
+    var r=R[$('xc-ruta').value],monto=parseFloat($('xc-monto').value);if(isNaN(monto))monto=0;
+    var com=monto*COM,rec=(monto-com)*r.tasa,ok=monto>=r.min&&monto<=r.max;
+    return {r:r,monto:monto,com:com,rec:rec,ok:ok};
+  }
+  function cot(){
+    var c=calc();$('xc-mon').textContent=c.r.de;
+    var h='<span class="pill warn">Tasa de ejemplo</span><strong class="big">Recibís '+f(Math.max(0,c.rec),c.r.a)+'</strong>'
+      +'<div class="cj-row"><span>Tipo de cambio simulado</span><span>1 '+c.r.de+' = '+c.r.tasa.toLocaleString('es-AR',{maximumFractionDigits:5})+' '+c.r.a+'</span></div>'
+      +'<div class="cj-row"><span>Comisión simulada (1,5 %)</span><span>'+f(c.com,c.r.de)+'</span></div>';
+    if(!c.ok)h+='<span class="bad">El monto tiene que estar entre '+f(c.r.min,c.r.de)+' y '+f(c.r.max,c.r.de)+'.</span>';
+    $('xc-cot').innerHTML=h;
+    $('xc-crear').disabled=!c.ok||ops.length>=LIM;
+  }
+  function lista(){
+    var hechas=ops.filter(function(o){return o.e===3}).length;
+    $('xc-res').innerHTML='<strong>Tu prueba</strong><div class="cj-row"><span>Operaciones usadas</span><span>'+ops.length+' de '+LIM+'</span></div><div class="meter"><i style="width:'+(ops.length/LIM*100)+'%"></i></div><div class="cj-row"><span>Completadas</span><span>'+hechas+'</span></div>'
+      +(ops.length>=LIM?'<span class="pill warn">Límite de la demo alcanzado</span><span>Para ver la plataforma completa, con tus monedas y tus límites, escribinos.</span><a class="chip on" style="text-decoration:none;align-self:flex-start" target="_blank" rel="noopener" href="https://wa.me/5491125079568?text='+encodeURIComponent('Hola, tecnoros. Probé la demo de Xcambios y quiero ver la plataforma completa.')+'">Pedir una prueba completa</a>':'');
+    var h='<strong>Operaciones simuladas</strong>';
+    if(!ops.length)h+='<span class="muted">Todavía no creaste ninguna. Cotizá y tocá "Crear operación simulada".</span>';
+    ops.slice().reverse().forEach(function(o){
+      h+='<div class="xc-op"><span><b>'+o.id+'</b> · '+f(o.monto,o.de)+' a '+f(o.rec,o.a)+'</span><span class="pill '+(o.e===3?'ok':'warn')+'">'+EST[o.e]+'</span>'
+        +(o.e<3?'<button class="chip" type="button" data-op="'+o.id+'">Avanzar a "'+EST[o.e+1]+'"</button>':'')+'</div>';
+    });
+    $('xc-ops').innerHTML=h;
+  }
+  $('xc-ruta').addEventListener('change',function(){var r=R[$('xc-ruta').value];$('xc-monto').value=r.de==='BOB'?2000:250000;$('xc-msg').textContent='';cot()});
+  $('xc-monto').addEventListener('input',function(){$('xc-msg').textContent='';cot()});
+  $('xc-crear').addEventListener('click',function(){
+    var c=calc();if(!c.ok||ops.length>=LIM)return;
+    n++;ops.push({id:'XC-'+('000'+n).slice(-4),monto:c.monto,rec:c.rec,de:c.r.de,a:c.r.a,e:0});
+    $('xc-msg').textContent='Operación '+ops[ops.length-1].id+' creada. Avanzá su estado para ver el seguimiento.';
+    lista();cot();
+  });
+  $('xc-ops').addEventListener('click',function(e){var id=e.target.getAttribute('data-op');if(!id)return;ops.forEach(function(o){if(o.id===id&&o.e<3)o.e++});lista()});
+  cot();lista();
 })();

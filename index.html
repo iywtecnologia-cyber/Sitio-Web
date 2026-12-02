@@ -357,6 +357,17 @@ nav a.cur{color:#FFFFFF;border-bottom-color:#2447F9}
 @media (max-width:860px){.hact{padding-right:12px}}
 @media (max-width:520px){.cards.four{grid-template-columns:minmax(0,1fr)}}
 
+/* Xcambios */
+.card.xc{border:1px solid var(--accent);background:var(--paper)}
+.card.xc .tag{color:var(--petrol);font-weight:600}
+.card.xc h3{font-family:var(--display);font-size:1.5rem;font-weight:500}
+.card.xc .ticks li{color:var(--ink)}
+#xc-msg{color:var(--petrol);font-size:.9rem;min-height:1.2em}
+#xc-crear{align-self:flex-start}
+#xc-crear[disabled]{opacity:.5;cursor:not-allowed}
+.xc-op{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:8px}
+.xc-op .chip{font-size:.8rem;padding:5px 10px}
+
 /* Chajá */
 .card .try,.panel .try{align-self:flex-start;text-align:left}
 .cards.duo{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -659,6 +670,7 @@ nav a.cur{border-bottom-color:#3BE0CC}
           <button class="chip" type="button" data-k="stock">Controlar stock o equipos</button>
           <button class="chip" type="button" data-k="seg">No sé qué tan segura está mi empresa</button>
           <button class="chip" type="button" data-k="fisica">Una tarea física repetitiva</button>
+          <button class="chip" type="button" data-k="cambio">Cotizar y seguir operaciones de cambio</button>
         </div>
         <div class="out guia-out" id="g-out" aria-live="polite"></div>
       </div>
@@ -758,6 +770,23 @@ nav a.cur{border-bottom-color:#3BE0CC}
           <p class="muted">Responde consultas de tus clientes con IA a cualquier hora y deriva a una persona cuando hace falta.</p>
           <button class="try" type="button" data-demo="chat">Probar el chatbot</button>
         </article>
+        <article class="card xc" style="grid-column:1/-1">
+          <span class="state">En funcionamiento</span>
+          <span class="tag">Xcambios</span>
+          <h3>Plataforma para casas de cambio y envíos de dinero</h3>
+          <p class="muted">La desarrollamos nosotros. Tus clientes cotizan con el tipo de cambio del momento, operan dentro de los límites que definas y siguen cada envío de punta a punta.</p>
+          <ul class="ticks">
+            <li>Cotizador entre países y monedas con tipo de cambio actualizado.</li>
+            <li>Montos mínimos y máximos por operación.</li>
+            <li>Seguimiento de cada operación, del pago a la entrega.</li>
+            <li>Cuentas de usuario para operar con registro e inicio de sesión.</li>
+          </ul>
+          <div class="cta">
+            <button class="btn" type="button" data-demo="xc">Probar gratis la demo</button>
+            <a class="btn alt" href="https://xcambios.openchange.io/" target="_blank" rel="noopener">Ver Xcambios en funcionamiento</a>
+            <a class="btn alt" href="https://wa.me/5491125079568?text=Hola%2C%20tecnoros.%20Quiero%20una%20plataforma%20como%20Xcambios%20para%20mi%20casa%20de%20cambio." target="_blank" rel="noopener">Quiero una así</a>
+          </div>
+        </article>
         <article class="card chaja" style="grid-column:1/-1">
           <span class="state">Nuevo</span>
           <span class="tag">Chajá</span>
@@ -804,6 +833,7 @@ nav a.cur{border-bottom-color:#3BE0CC}
         <button role="tab" type="button" data-d="ml" aria-selected="false">Predicción</button>
         <button role="tab" type="button" data-d="tero" aria-selected="false">TERO Security</button>
         <button role="tab" type="button" data-d="chaja" aria-selected="false">Chajá</button>
+        <button role="tab" type="button" data-d="xc" aria-selected="false">Xcambios</button>
       </div>
 
       <div class="panel" id="d-chat" role="tabpanel">
@@ -985,6 +1015,31 @@ nav a.cur{border-bottom-color:#3BE0CC}
           <div class="out" id="cj-log" aria-live="polite"></div>
         </div>
         <p class="note">Simulación con reglas simples y una usuaria inventada, para mostrar la idea. En el producto, el aprendizaje se hace sobre la actividad real de cada usuario.</p>
+      </div>
+
+      <div class="panel" id="d-xc" role="tabpanel" hidden>
+        <div>
+          <h3>Cotizá una operación de ejemplo</h3>
+          <p class="muted">Prueba gratis y limitada: hasta tres operaciones simuladas.</p>
+          <label>Ruta
+            <select id="xc-ruta">
+              <option value="ARS-BOB">Argentina (ARS) a Bolivia (BOB)</option>
+              <option value="BOB-ARS">Bolivia (BOB) a Argentina (ARS)</option>
+              <option value="ARS-USD">Argentina (ARS) a Estados Unidos (USD)</option>
+            </select>
+          </label>
+          <label>Monto que pagás, en <span id="xc-mon">ARS</span>
+            <input type="number" id="xc-monto" min="0" max="999999999" step="1000" value="250000">
+          </label>
+          <div class="out" id="xc-cot" aria-live="polite"></div>
+          <button class="btn" type="button" id="xc-crear">Crear operación simulada</button>
+          <span id="xc-msg" role="status"></span>
+        </div>
+        <div>
+          <div class="out" id="xc-res" aria-live="polite"></div>
+          <div class="out" id="xc-ops" aria-live="polite"></div>
+        </div>
+        <p class="note">Simulación: no se mueve dinero, no se crean cuentas y los tipos de cambio y la comisión son inventados para el ejemplo. No son cotizaciones reales.</p>
       </div>
     </div>
   </section>
