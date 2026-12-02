@@ -31,7 +31,7 @@
 <script src="theme.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Idea de layout: retícula corporativa sobria. Cabecera negra fija, titulares livianos,
    bloques rectos sin redondeo, grises neutros y un solo azul para la acción. */
@@ -609,6 +609,102 @@ nav a.cur{border-bottom-color:#3BE0CC}
 .btn:focus-visible,.hbtn:focus-visible{outline-offset:3px}
 @media (max-width:860px){.hero{gap:36px}#hero3d::before{left:-5px;top:-5px}#hero3d::after{right:-5px;bottom:-5px}}
 @media print{#hero3d::before,#hero3d::after{display:none}}
+
+/* ===== Tono descontracturado: mismas bases, más juego =====
+   Formas redondeadas, botones que se hunden al tocarlos, amarillo como resaltador,
+   una cinta en movimiento y cubos que responden. La confianza la sostienen el azul
+   marino, los estados claros y la letra de texto sobria. */
+:root{--sol:#FFC83D;--sol-ink:#2B2100;--display:"Bricolage Grotesque","IBM Plex Sans","Helvetica Neue",Arial,sans-serif;--r:16px}
+h1{font-weight:800;letter-spacing:-.025em;line-height:1.02;font-size:clamp(2.4rem,6vw,4.4rem)}
+h2{font-weight:700;letter-spacing:-.02em;line-height:1.08;font-size:clamp(1.8rem,3.8vw,2.7rem)}
+h3{font-weight:700}
+.out strong.big,.proc-info h3,.card.chaja h3,.card.xc h3,.order-head strong,.facts strong,.steps .n,.pct,.kpi b,.tero .kpi b{font-family:var(--display);font-weight:700}
+.rot{display:inline-block;background:var(--sol);color:var(--sol-ink);padding:0 .18em;border-radius:.18em;transform:rotate(-1.5deg);white-space:nowrap}
+.brand{font-weight:800}
+
+/* Botones que se hunden */
+.btn,.btn.signal,.hbtn{background:var(--accent);border:0;border-radius:999px;padding:14px 28px;font-weight:600;box-shadow:0 5px 0 #0F1F8F;transition:transform .08s,box-shadow .08s,background .15s}
+.btn:hover,.btn.signal:hover,.hbtn:hover{background:var(--accent-h);border:0;transform:translateY(2px);box-shadow:0 3px 0 #0F1F8F}
+.btn:active,.hbtn:active{transform:translateY(5px);box-shadow:0 0 0 #0F1F8F}
+.btn.alt{background:transparent;border:2px solid var(--petrol);color:var(--petrol);border-radius:999px;box-shadow:none;padding:12px 26px}
+.btn.alt:hover{background:var(--petrol);border:2px solid var(--petrol);color:var(--paper);transform:translateY(-2px);box-shadow:none}
+.hbtn{align-self:center;padding:9px 20px;box-shadow:0 3px 0 #0F1F8F;margin-right:4px}
+.hbtn:hover{box-shadow:0 1px 0 #0F1F8F}
+.hact .hbtn{align-self:center}
+#pc-prev{padding:12px 26px}
+.sendrow .btn{padding:9px 20px}
+.band .btn,.card.chaja .btn{background:#FFFFFF;color:var(--accent);box-shadow:0 5px 0 rgba(7,18,31,.35)}
+.band .btn:hover,.card.chaja .btn:hover{background:#FFFFFF;box-shadow:0 3px 0 rgba(7,18,31,.35)}
+.band .btn.alt,.card.chaja .btn.alt,.contact .btn.alt{background:transparent;border:2px solid #FFFFFF;color:#FFFFFF;box-shadow:none}
+.band .btn.alt:hover,.card.chaja .btn.alt:hover,.contact .btn.alt:hover{background:#FFFFFF;border-color:#FFFFFF;color:var(--accent)}
+.mbar .btn{border-radius:0;box-shadow:none;transform:none}
+.mbar .btn.alt{border:0;border-left:1px solid var(--line)}
+.tbtn,.top,.wa-float{border-radius:999px}
+.wa-float{padding:12px 20px}
+
+/* Portada */
+#hero3d{border-radius:var(--r);overflow:hidden;border:2px solid var(--ink)}
+#hero3d::before,#hero3d::after{content:none}
+#hero3d .scene-cap{font-weight:500;color:var(--ink)}
+.sticker{position:absolute;right:14px;top:14px;z-index:2;background:var(--sol);color:var(--sol-ink);font-family:var(--display);font-weight:700;font-size:.95rem;padding:7px 14px;border-radius:999px;transform:rotate(5deg);box-shadow:0 3px 0 rgba(7,18,31,.35);pointer-events:none}
+.areas li{border-radius:999px;background:var(--surface);border:0;color:var(--ink);font-weight:500}
+.tag.live::before{border-radius:50%}
+
+main{overflow-x:clip}
+.tabs button{transition:none}
+/* Cinta */
+.ticker{background:var(--sol);color:var(--sol-ink);overflow:hidden;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-1deg) scale(1.02);margin:8px 0 26px}
+.ticker-in{display:flex;gap:0;width:max-content;font-family:var(--display);font-weight:700;font-size:1.05rem;padding:11px 0}
+.ticker-in span{padding:0 22px;white-space:nowrap}
+.ticker-in span::after{content:"✦";margin-left:44px}
+@media (prefers-reduced-motion: no-preference){.ticker-in{animation:cinta 38s linear infinite}.ticker:hover .ticker-in{animation-play-state:paused}@keyframes cinta{to{transform:translateX(-50%)}}}
+
+/* Tarjetas, paneles y fichas */
+.card{border-radius:var(--r);border:2px solid transparent;transition:transform .15s,border-color .15s}
+.card:not(.dark):hover{border-color:var(--ink);transform:translateY(-4px) rotate(-.4deg);box-shadow:none}
+.card.chaja:hover,.card.xc:hover{transform:none}
+.card.xc{border:2px solid var(--accent)}
+.card.dark{border-radius:var(--r)}
+.emo{font-size:2rem;line-height:1}
+.state,.pill{border-radius:999px;padding:4px 11px}
+.chip{border-radius:999px;border-width:2px;font-weight:500;transition:transform .12s,background .12s}
+.chip:hover{transform:translateY(-2px) rotate(-1deg)}
+.chip.on{border-radius:999px}
+.guia .chip{padding:10px 18px}
+#g-q .chip::before{margin-right:8px}
+#g-q [data-k="consultas"]::before{content:"💬"}#g-q [data-k="turnos"]::before{content:"📅"}#g-q [data-k="presu"]::before{content:"🧾"}
+#g-q [data-k="stock"]::before{content:"📦"}#g-q [data-k="seg"]::before{content:"🔒"}#g-q [data-k="fisica"]::before{content:"🤖"}#g-q [data-k="cambio"]::before{content:"💱"}
+.guia-out,.out,.proc-info,.person,.pledge,#vista,.chat,.order,.kpi,.tero .kpi{border-radius:12px}
+.proc-info{border-left:0;border:2px solid var(--live)}
+.pledge{border-left:0;border:2px dashed var(--live)}
+.tabs{gap:8px;border-bottom:0;margin-bottom:14px}
+.tabs button{border-radius:999px;border:2px solid transparent;background:var(--surface);padding:9px 16px}
+.tabs button:hover{border-color:var(--ink);background:var(--surface)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.panel{border:2px solid var(--ink);border-radius:var(--r)}
+.calc{border-top:2px solid var(--ink)}
+.scene3d:not(#hero3d){border-radius:12px;overflow:hidden}
+.tero{border-radius:12px;overflow:hidden}
+.msg{border-radius:14px 14px 14px 4px}
+.msg.me{border-radius:14px 14px 4px 14px}
+.field input,.field select,.panel input[type=text],.panel input[type=number],.panel select{border:2px solid var(--line);border-radius:10px}
+.field input:focus,.field select:focus,.panel input:focus,.panel select:focus{border-color:var(--accent)}
+.steps{border-left:0;border-top:0;gap:14px}
+.steps li{border:2px solid var(--line);border-radius:var(--r);transition:transform .15s,border-color .15s}
+.steps li:hover{background:transparent;border-color:var(--ink);transform:translateY(-3px)}
+.steps li.on{box-shadow:none;border-color:var(--live);background:var(--surface)}
+.steps .n{background:var(--sol);color:var(--sol-ink);align-self:flex-start;padding:2px 10px;border-radius:999px;font-size:1rem}
+.why>div::before{height:6px;width:36px;border-radius:999px;background:var(--sol)}
+.facts .wrap>div{border-top:0;position:relative;padding-top:26px}
+.facts .wrap>div::before{content:"";position:absolute;left:0;top:0;width:36px;height:6px;border-radius:999px;background:var(--accent)}
+.faq summary::after{background:var(--sol);color:var(--sol-ink);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:1.2rem;font-weight:700;top:12px;right:4px}
+.band{border-radius:0}
+.band h2{font-weight:800}
+.wa-float::before{animation:none}
+@media (prefers-reduced-motion: no-preference){.wa-float::before{animation:latido 1.8s ease-in-out infinite}@keyframes latido{50%{box-shadow:0 0 0 6px rgba(59,224,204,.25)}}}
+@media (prefers-reduced-motion: reduce){.card,.chip,.btn,.steps li{transition:none}.card:not(.dark):hover,.chip:hover,.steps li:hover,.btn:hover,.btn.alt:hover{transform:none}}
+@media (max-width:860px){.ticker{margin:0 0 18px}.sticker{font-size:.85rem;right:10px;top:10px}.hbtn{display:none}}
+@media print{.ticker,.sticker{display:none!important}}
 </style>
 </head>
 <body>
@@ -633,8 +729,8 @@ nav a.cur{border-bottom-color:#3BE0CC}
   <div class="wrap hero">
     <div class="hero-copy">
       <span class="tag live">Startup colaborativa de Rosario, Argentina</span>
-      <h1>Tecnología hecha a medida para que tu empresa trabaje mejor.</h1>
-      <p>Automatizamos procesos, cuidamos la ciberseguridad de tu empresa y desarrollamos software, electrónica y robots a medida. Trabajamos con pymes, industria y agro de Rosario y de toda la Argentina, de forma remota.</p>
+      <h1>Tecnología a medida para que lo aburrido lo haga <span class="rot" id="rot">el software</span>.</h1>
+      <p>Vos ocupate de lo importante. Nosotros automatizamos procesos, cuidamos la ciberseguridad de tu empresa y armamos el software, la electrónica y los robots que te faltan. Desde Rosario, para pymes, industria y agro de toda la Argentina.</p>
       <ul class="areas" aria-label="Áreas de trabajo">
         <li>Automatización</li><li>Ciberseguridad</li><li>Robótica</li><li>Electrónica</li><li>Machine learning</li>
       </ul>
@@ -645,9 +741,12 @@ nav a.cur{border-bottom-color:#3BE0CC}
     </div>
 
     <div class="scene3d" id="hero3d" role="img" aria-label="Modelo 3D: un núcleo conectado con seis nodos, uno por cada área de servicio">
-      <p class="scene-cap">Arrastrá para girar · seis áreas conectadas a un mismo sistema</p>
+      <p class="scene-cap" id="hero-cap">Tocá un cubo para ver cada área. Arrastrá para girar.</p>
+      <span class="sticker" aria-hidden="true">¡Tocá los cubos!</span>
     </div>
   </div>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-in"><span>Turnos que se confirman solos</span><span>Presupuestos en minutos</span><span>Stock que avisa antes de faltar</span><span>WhatsApp que contesta de madrugada</span><span>Alertas de seguridad a tiempo</span><span>Robots para lo repetitivo</span><span>Reportes sin planillas</span><span>Turnos que se confirman solos</span><span>Presupuestos en minutos</span><span>Stock que avisa antes de faltar</span><span>WhatsApp que contesta de madrugada</span><span>Alertas de seguridad a tiempo</span><span>Robots para lo repetitivo</span><span>Reportes sin planillas</span></div></div>
 
   <div class="facts"><div class="wrap">
     <div><strong>Diagnóstico sin costo</strong><span>Analizamos tu caso antes de que pagues nada.</span></div>
@@ -659,7 +758,7 @@ nav a.cur{border-bottom-color:#3BE0CC}
     <div class="wrap">
       <div class="sec-head">
         <span class="tag">Por dónde empezar</span>
-        <h2>Decinos qué te quita más tiempo</h2>
+        <h2>¿Qué es lo que más tiempo te come?</h2>
         <p class="muted">Elegí una opción y te mostramos qué servicio lo resuelve, con una demo para probarlo.</p>
       </div>
       <div class="guia">
@@ -682,7 +781,7 @@ nav a.cur{border-bottom-color:#3BE0CC}
       <div class="sec-head">
         <span class="tag">Servicios</span>
         <h2>Servicios de automatización, ciberseguridad y desarrollo a medida</h2>
-        <p class="muted">Cada proyecto combina lo que haga falta. Vos contás el problema y nosotros definimos con qué se resuelve.</p>
+        <p class="muted">Vos traés el problema, nosotros vemos con qué se arregla. Casi siempre es una mezcla de varias.</p>
       </div>
       <div class="grid">
         <div class="row"><h3>Automatización de procesos</h3><div><p>Conectamos tus sistemas y canales para que el trabajo repetitivo se haga solo: mensajes, turnos, presupuestos, facturas, stock y reportes.</p><button class="try" type="button" data-demo="presu">Probar: presupuesto automático</button></div></div>
@@ -704,21 +803,25 @@ nav a.cur{border-bottom-color:#3BE0CC}
       </div>
       <div class="cards four">
         <article class="card">
+          <span class="emo" aria-hidden="true">🛒</span>
           <h3>Comercios y pymes</h3>
           <p class="muted">Consultas que se responden solas, presupuestos al instante y un listado de a quién llamar.</p>
           <button class="try" type="button" data-demo="chat">Probar el chatbot</button>
         </article>
         <article class="card">
+          <span class="emo" aria-hidden="true">📅</span>
           <h3>Consultorios y turnos</h3>
           <p class="muted">Reservas online, horarios bloqueados y recordatorio automático para bajar el ausentismo.</p>
           <button class="try" type="button" data-demo="turnos">Probar la agenda</button>
         </article>
         <article class="card">
+          <span class="emo" aria-hidden="true">🏭</span>
           <h3>Industria y depósitos</h3>
           <p class="muted">Sensores que avisan cuando algo sale de rango y robots para mover o clasificar.</p>
           <button class="try" type="button" data-demo="sens">Probar sensores y alertas</button>
         </article>
         <article class="card">
+          <span class="emo" aria-hidden="true">🌾</span>
           <h3>Agro</h3>
           <p class="muted">Control de insumos, equipos para el campo y proyección de ventas o demanda.</p>
           <button class="try" type="button" data-demo="robot">Diseñar un robot de campo</button>
@@ -819,7 +922,7 @@ nav a.cur{border-bottom-color:#3BE0CC}
       <div class="sec-head">
         <span class="tag">Probalo</span>
         <h2>Demos interactivas: probá cada servicio antes de contratarlo</h2>
-        <p class="muted">Son demos simplificadas con datos ficticios. La versión real se arma con los datos y las reglas de tu negocio.</p>
+        <p class="muted">Tocá todo tranquilo, que no se rompe nada: son datos de mentira. La versión real se arma con los datos y las reglas de tu negocio.</p>
       </div>
       <noscript><p class="pledge">Las demos y las vistas 3D necesitan JavaScript activado en el navegador.</p></noscript>
       <div class="tabs" role="tablist" aria-label="Demos">
@@ -1048,7 +1151,7 @@ nav a.cur{border-bottom-color:#3BE0CC}
     <div class="wrap">
       <div class="sec-head">
         <span class="tag">Calculadora</span>
-        <h2>¿Cuánto tiempo podrías recuperar?</h2>
+        <h2>¿Cuántas horas se te van en tareas repetitivas?</h2>
         <p class="muted">Cargá tus números y mirá una estimación de las horas que hoy se van en tareas repetitivas.</p>
       </div>
       <div class="panel calc">
@@ -1218,7 +1321,7 @@ nav a.cur{border-bottom-color:#3BE0CC}
   <section id="contacto" class="contact">
     <div class="wrap inner">
       <span class="tag">Contacto</span>
-      <h2>Contanos qué necesitás. El diagnóstico inicial es gratis.</h2>
+      <h2>Hablemos. La primera charla es gratis.</h2>
       <p>Escribinos por WhatsApp al +54 9 11 2507-9568 y te atiende una persona.</p>
       <div class="cta">
         <a class="btn signal" href="https://wa.me/5491125079568?text=Hola%2C%20tecnoros.%20Vengo%20de%20la%20web%20y%20quiero%20hablar%20con%20una%20persona." target="_blank" rel="noopener">Hablar por WhatsApp</a>
