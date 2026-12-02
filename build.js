@@ -4,7 +4,7 @@ const fs = require('fs');
 const crypto = require('crypto');
 
 const scripts = ['app.js', 'theme.js', 'three.min.js'];
-const statics = ['og-image.png'];
+const statics = ['og-image.png', 'robots.txt', 'sitemap.xml'];
 
 fs.rmSync('dist', { recursive: true, force: true });
 fs.mkdirSync('dist');
