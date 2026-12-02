@@ -264,7 +264,7 @@
       g.add(new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(0,0,0),p]),lineM));
     }
     /* tocar un cubo muestra el área que representa */
-    var AREAS=['Automatización: que lo repetitivo se haga solo.','Ciberseguridad: tus sistemas y datos, cuidados.','Robótica: máquinas a medida para tareas concretas.','Electrónica: sensores y equipos que avisan.','Machine learning: tus datos, anticipando problemas.','Software a medida: lo que no existe, lo armamos.'];
+    var AREAS=['Profesionalismo: trabajamos por objetivos y entregables, con fechas claras.','Transparencia: ves cada avance y aprobás cada etapa.','Compromiso: seguimos con vos después de entregar.','Seguridad: cuidamos tus datos desde el primer día.','Innovación: si lo que necesitás no existe, lo creamos.','Cercanía: te hablamos claro, sin vueltas técnicas.'];
     var hc=g.userData.renderer.domElement,ray=new T.Raycaster(),pt=new T.Vector2(),dx=0,dy=0,cap=document.getElementById('hero-cap');
     hc.addEventListener('pointerdown',function(e){dx=e.clientX;dy=e.clientY});
     hc.addEventListener('pointerup',function(e){
