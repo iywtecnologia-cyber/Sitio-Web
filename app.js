@@ -544,3 +544,38 @@
   });
   show('panel');
 })();
+
+/* Chajá: simulación de aprendizaje por repetición y detección de lo inusual */
+(function(){
+  function $(id){return document.getElementById(id)}
+  if(!$('cj-hab'))return;
+  var N={exportar:'Exportar el reporte de ventas',enviar:'Enviar el reporte al contador',factura:'Cargar una factura',pendrive:'Copiar la base de clientes a un pendrive',madrugada:'Entrar al sistema a las 3 de la mañana'};
+  var HAB=['exportar','enviar','factura'],UMBRAL=3,c,par,auto,prev,log,alerta;
+  function reset(){c={exportar:0,enviar:0,factura:0};par=0;auto=false;prev=null;log=[];alerta=null;pintar()}
+  function anotar(t,cls){log.unshift([t,cls||'']);if(log.length>6)log.pop()}
+  function hacer(a){
+    if(HAB.indexOf(a)<0){alerta=N[a];anotar('Fuera de lo habitual: '+N[a],'bad');prev=null;pintar();return}
+    c[a]++;anotar(N[a]);
+    if(a==='exportar'&&auto){c.enviar++;anotar('Chajá envió el reporte al contador por vos','ok');prev=null;pintar();return}
+    if(a==='enviar'&&prev==='exportar')par++;
+    prev=a;pintar();
+  }
+  function pintar(){
+    var h='<strong>Lo que aprendió Chajá</strong>';
+    HAB.forEach(function(a){var n=Math.min(c[a],UMBRAL),ok=c[a]>=UMBRAL;
+      h+='<div class="cj-row"><span>'+N[a]+'</span>'+(ok?'<span class="pill ok">Tarea habitual</span>':'<span class="meter" role="img" aria-label="'+n+' de '+UMBRAL+' repeticiones"><i style="width:'+(n/UMBRAL*100)+'%"></i></span>')+'</div>'});
+    if(auto)h+='<span class="pill ok">Rutina automatizada</span><span>Cada vez que Laura exporta el reporte, Chajá lo envía al contador.</span>';
+    else if(par>=UMBRAL)h+='<span class="pill warn">Rutina detectada</span><span>Después de exportar el reporte, Laura siempre lo envía al contador.</span><button class="chip on" type="button" id="cj-auto">Automatizar esta rutina</button>';
+    else h+='<span class="muted">Repetí tres veces una tarea para que la reconozca. Si exportás y enviás el reporte tres veces seguidas, detecta la rutina.</span>';
+    $('cj-aprendido').innerHTML=h;
+    var l='<strong>Actividad</strong>';
+    if(alerta)l+='<span class="pill bad">Alerta de seguridad</span><span>'+alerta+' no coincide con lo que Laura hace normalmente. Chajá lo marca para que alguien lo revise.</span>';
+    l+=log.length?log.map(function(x){return '<span'+(x[1]?' class="'+x[1]+'"':'')+'>'+x[0]+'</span>'}).join(''):'<span class="muted">Todavía no hay actividad.</span>';
+    $('cj-log').innerHTML=l;
+    var b=$('cj-auto');if(b)b.addEventListener('click',function(){auto=true;anotar('Rutina automatizada','ok');pintar()});
+  }
+  function clic(e){var a=e.target.getAttribute('data-a');if(a)hacer(a)}
+  $('cj-hab').addEventListener('click',clic);$('cj-raro').addEventListener('click',clic);
+  $('cj-reset').addEventListener('click',reset);
+  reset();
+})();

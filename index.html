@@ -357,6 +357,23 @@ nav a.cur{color:#FFFFFF;border-bottom-color:#0F62FE}
 @media (max-width:860px){.hact{padding-right:12px}}
 @media (max-width:520px){.cards.four{grid-template-columns:minmax(0,1fr)}}
 
+/* Chajá */
+.card .try,.panel .try{align-self:flex-start;text-align:left}
+.cards.duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card.chaja{background:#0F62FE;color:#FFFFFF;border:0}
+.card.chaja:hover{transform:none;box-shadow:none}
+.card.chaja .tag,.card.chaja .muted{color:#FFFFFF}
+.card.chaja .state{background:#FFFFFF;color:#0F62FE}
+.card.chaja h3{font-size:1.5rem;font-weight:300}
+.card.chaja .btn{background:#FFFFFF;color:#0F62FE;border-color:#FFFFFF}
+.card.chaja .btn:hover{background:#E0E0E0;border-color:#E0E0E0}
+.card.chaja .btn.alt{background:transparent;color:#FFFFFF;border-color:#FFFFFF}
+.card.chaja .btn.alt:hover{background:#FFFFFF;color:#0F62FE}
+.card.chaja :focus-visible{outline-color:#FFFFFF}
+.cj-row{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.cj-row .meter{flex:0 0 90px}
+@media (max-width:860px){.cards.duo{grid-template-columns:minmax(0,1fr)}}
+
 /* Vista previa de TERO Security */
 .tero{grid-column:1/-1;background:#161616;color:#F4F4F4;display:flex;flex-direction:column;gap:0!important;border:1px solid #393939}
 .tero-bar{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid #393939}
@@ -616,13 +633,7 @@ footer .wrap.legal{display:flex;justify-content:space-between;gap:12px;flex-wrap
         <h2>Productos de software listos para adaptar a tu negocio</h2>
         <p class="muted">Indicamos el estado real de cada una.</p>
       </div>
-      <div class="cards">
-        <article class="card">
-          <span class="state">Disponible</span>
-          <h3>Asistentes para tu negocio</h3>
-          <p class="muted">Asistentes configurables que entienden lo que pedís y lo ejecutan. Vos elegís qué tareas delegás y cuáles seguís haciendo a mano.</p>
-          <button class="try" type="button" data-demo="chat">Probar el asistente</button>
-        </article>
+      <div class="cards duo">
         <article class="card">
           <span class="state">Disponible</span>
           <h3>Chatbot con IA para atención 24/7</h3>
@@ -634,6 +645,17 @@ footer .wrap.legal{display:flex;justify-content:space-between;gap:12px;flex-wrap
           <h3>Agenda odontológica</h3>
           <p class="muted">Gestión de turnos y pacientes para consultorios. Hoy la mostramos en versión demo.</p>
           <button class="try" type="button" data-demo="turnos">Probar la agenda</button>
+        </article>
+        <article class="card chaja" style="grid-column:1/-1">
+          <span class="state">Nuevo</span>
+          <span class="tag">Chajá</span>
+          <h3>Seguridad que aprende cómo trabaja tu equipo</h3>
+          <p>Chajá aprende, por contexto y repetición, lo que hace cada persona en su trabajo diario y lo combina con la protección de TERO Security.</p>
+          <p class="muted">Reconoce las tareas habituales, propone automatizar las que se repiten y distingue lo que se sale de lo normal.</p>
+          <div class="cta">
+            <button class="btn" type="button" data-demo="chaja">Ver cómo aprende Chajá</button>
+            <a class="btn alt" href="https://wa.me/5491125079568?text=Hola%2C%20tecnoros.%20Quiero%20saber%20m%C3%A1s%20sobre%20Chaj%C3%A1." target="_blank" rel="noopener">Consultar por Chajá</a>
+          </div>
         </article>
         <article class="card dark" style="grid-column:1/-1">
           <span class="state">En desarrollo</span>
@@ -669,6 +691,7 @@ footer .wrap.legal{display:flex;justify-content:space-between;gap:12px;flex-wrap
         <button role="tab" type="button" data-d="robot" aria-selected="false">Robot</button>
         <button role="tab" type="button" data-d="ml" aria-selected="false">Predicción</button>
         <button role="tab" type="button" data-d="tero" aria-selected="false">TERO Security</button>
+        <button role="tab" type="button" data-d="chaja" aria-selected="false">Chajá</button>
       </div>
 
       <div class="panel" id="d-chat" role="tabpanel">
@@ -826,6 +849,30 @@ footer .wrap.legal{display:flex;justify-content:space-between;gap:12px;flex-wrap
           <div class="tero-view" id="te-view" aria-live="polite"></div>
         </div>
         <p class="note">Vista previa simulada con datos ficticios de una empresa inventada. TERO Security está en desarrollo y la interfaz final puede cambiar.</p>
+      </div>
+
+      <div class="panel" id="d-chaja" role="tabpanel" hidden>
+        <div>
+          <h3>Hacé de cuenta que sos Laura, de administración</h3>
+          <p class="muted">Tocá las tareas que haría en su día. Repetí algunas y mirá qué aprende Chajá.</p>
+          <span style="font-weight:500;font-size:.95rem">Tareas de todos los días</span>
+          <div class="chips" id="cj-hab">
+            <button class="chip" type="button" data-a="exportar">Exportar el reporte de ventas</button>
+            <button class="chip" type="button" data-a="enviar">Enviar el reporte al contador</button>
+            <button class="chip" type="button" data-a="factura">Cargar una factura</button>
+          </div>
+          <span style="font-weight:500;font-size:.95rem">Algo que Laura nunca hace</span>
+          <div class="chips" id="cj-raro">
+            <button class="chip" type="button" data-a="pendrive">Copiar la base de clientes a un pendrive</button>
+            <button class="chip" type="button" data-a="madrugada">Entrar al sistema a las 3 de la mañana</button>
+          </div>
+          <button class="try" type="button" id="cj-reset">Empezar de nuevo</button>
+        </div>
+        <div>
+          <div class="out" id="cj-aprendido" aria-live="polite"></div>
+          <div class="out" id="cj-log" aria-live="polite"></div>
+        </div>
+        <p class="note">Simulación con reglas simples y una usuaria inventada, para mostrar la idea. En el producto, el aprendizaje se hace sobre la actividad real de cada usuario.</p>
       </div>
     </div>
   </section>
