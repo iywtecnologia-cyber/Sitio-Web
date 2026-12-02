@@ -352,6 +352,84 @@ nav a.cur{color:#FFFFFF;border-bottom-color:#0F62FE}
 @media (max-width:1000px){.cards.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){.hact{padding-right:12px}}
 @media (max-width:520px){.cards.four{grid-template-columns:minmax(0,1fr)}}
+
+/* Bloques comerciales */
+.out strong.big{font-size:2rem;font-weight:300;line-height:1.15}
+.panel input[type=range]{height:28px}
+footer nav{display:flex;flex-direction:column;gap:8px;white-space:normal;overflow:visible;font-size:inherit}
+footer nav a{padding:0;border:0;color:var(--muted);font-size:inherit}
+footer nav a:hover{background:none;color:var(--petrol)}
+footer .wrap.legal{padding-bottom:56px}
+@media print{.hero::before{content:"tecnoros.ar";display:block;font-weight:600;font-size:14pt;margin-bottom:8pt}}
+.sub{margin:36px 0 14px;font-size:1.15rem}
+.small{font-size:.88rem;margin-top:10px}
+.guia{display:flex;flex-direction:column;gap:18px}
+.guia .chip{font-size:.95rem;padding:10px 16px}
+.guia-out{background:var(--surface);padding:22px;max-width:760px}
+.guia-out .cta{margin-top:6px}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+.why>div{padding:22px 22px 22px 0;display:flex;flex-direction:column;gap:8px}
+.why .n{font-family:var(--mono);font-size:.85rem;color:var(--petrol)}
+.cmp th[scope=row]{font-weight:600;white-space:nowrap}
+.cmp td:last-child{color:var(--ink);font-weight:500;box-shadow:inset 3px 0 0 #0F62FE;padding-left:14px}
+.cmp td:nth-child(2){color:var(--muted)}
+.cmp{min-width:560px}
+.calc{border:0}
+.calc .btn{align-self:flex-start}
+.big{font-family:var(--display);font-size:2.2rem;font-weight:300;line-height:1.1}
+.band{background:#0F62FE;color:#FFFFFF;border-top:0;padding:48px 0}
+.band .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.band h2{font-size:clamp(1.4rem,3vw,2rem)}
+.band .btn{background:#FFFFFF;color:#0F62FE;border-color:#FFFFFF}
+.band .btn:hover{background:#E0E0E0;border-color:#E0E0E0}
+.band .btn.alt{background:transparent;color:#FFFFFF;border-color:#FFFFFF}
+.band .btn.alt:hover{background:#FFFFFF;color:#0F62FE}
+.band :focus-visible{outline-color:#FFFFFF}
+.ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ticks li{padding-left:26px;position:relative;color:var(--muted)}
+.ticks li::before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:6px;border-left:2px solid #0F62FE;border-bottom:2px solid #0F62FE;transform:rotate(-45deg)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field select{font:inherit;padding:11px 12px;border:0;border-bottom:1px solid var(--muted);background:var(--paper);color:var(--ink);border-radius:0;width:100%}
+.prog{position:fixed;left:0;right:0;top:0;height:3px;z-index:9;pointer-events:none}
+.prog i{display:block;height:100%;width:0;background:#0F62FE}
+.top{position:fixed;left:16px;bottom:16px;z-index:6;background:var(--surface);color:var(--ink);border:1px solid var(--muted);font:inherit;font-size:.85rem;padding:10px 14px;cursor:pointer}
+.top:hover{background:var(--line)}
+.mbar{display:none}
+footer{background:var(--surface);color:var(--muted);padding:48px 0 28px;font-size:.92rem}
+footer .wrap.foot{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1fr);gap:32px;align-items:start}
+footer .foot>*{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+footer strong{color:var(--ink)}
+.fbrand{font-size:1.1rem}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover,.flink:hover{color:var(--petrol);text-decoration:underline}
+.flink{background:none;border:0;padding:0;font:inherit;color:var(--muted);cursor:pointer;text-align:left}
+footer .wrap.legal{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:28px;padding-top:18px;font-size:.84rem}
+#f-estado{color:var(--petrol);font-size:.84rem;min-height:1.2em}
+@media (max-width:860px){
+  .why{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two{grid-template-columns:minmax(0,1fr)}
+  footer .wrap.foot{grid-template-columns:minmax(0,1fr)}
+  .wa-float,.top{display:none!important}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--paper);border-top:1px solid var(--line)}
+  .mbar .btn{padding:13px 12px;text-align:center;min-height:48px}
+  .mbar .btn::after{content:none}
+  .mbar .btn.alt{border-color:transparent}
+  footer{padding-bottom:84px}
+}
+@media (max-width:520px){.why{grid-template-columns:minmax(0,1fr)}}
+@media print{
+  header,.scene3d,#demos,#guia,#ahorro,.band,.wa-float,.top,.mbar,.prog,.skip,#pedido,.try,.proc,.hbtn,.tbtn,.cta,footer nav,#compartir,#imprimir{display:none!important}
+  body{font-size:11pt;background:#fff;color:#000}
+  section{padding:14pt 0;border-top:1px solid #999;break-inside:avoid}
+  .hero{display:block;padding:0 0 10pt}
+  h1{font-size:24pt}h2{font-size:15pt}
+  .cards,.cards.four,.why,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card,.card.dark,.contact,footer{background:#fff!important;color:#000!important;border:1px solid #999}
+  .card.dark .muted,.contact .tag,.card.dark .tag{color:#333!important}
+  .faq details>p{display:block}
+  .diag{display:block}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:8pt;word-break:break-all}
+}
 </style>
 </head>
 <body>
@@ -397,6 +475,27 @@ nav a.cur{color:#FFFFFF;border-bottom-color:#0F62FE}
     <div><strong>Vos aprobás cada etapa</strong><span>Ves el prototipo antes de que se programe.</span></div>
     <div><strong>Soporte después de entregar</strong><span>Seguimos disponibles y mejoramos con el uso.</span></div>
   </div></div>
+
+  <section id="guia">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Por dónde empezar</span>
+        <h2>Decinos qué te quita más tiempo</h2>
+        <p class="muted">Elegí una opción y te mostramos qué servicio lo resuelve, con una demo para probarlo.</p>
+      </div>
+      <div class="guia">
+        <div class="chips" id="g-q" role="group" aria-label="Qué te quita más tiempo">
+          <button class="chip" type="button" data-k="consultas">Responder consultas de clientes</button>
+          <button class="chip" type="button" data-k="turnos">Organizar turnos</button>
+          <button class="chip" type="button" data-k="presu">Armar presupuestos y facturas</button>
+          <button class="chip" type="button" data-k="stock">Controlar stock o equipos</button>
+          <button class="chip" type="button" data-k="seg">No sé qué tan segura está mi empresa</button>
+          <button class="chip" type="button" data-k="fisica">Una tarea física repetitiva</button>
+        </div>
+        <div class="out guia-out" id="g-out" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
 
   <section id="servicios">
     <div class="wrap">
@@ -445,6 +544,35 @@ nav a.cur{color:#FFFFFF;border-bottom-color:#0F62FE}
           <button class="try" type="button" data-demo="robot">Diseñar un robot de campo</button>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section id="porque">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Por qué tecnoros</span>
+        <h2>Menos riesgo para vos en cada paso</h2>
+      </div>
+      <div class="why">
+        <div><span class="n">01</span><h3>Lo ves antes de que exista</h3><p class="muted">Armamos un prototipo y lo revisás antes de que se escriba el sistema final.</p></div>
+        <div><span class="n">02</span><h3>Seguridad desde el diseño</h3><p class="muted">La dirección del equipo viene de la ciberseguridad, así que la protección de tus datos se piensa desde el primer día.</p></div>
+        <div><span class="n">03</span><h3>Software y hardware en un mismo equipo</h3><p class="muted">Programas, electrónica y robots se diseñan juntos, sin coordinar proveedores distintos.</p></div>
+        <div><span class="n">04</span><h3>Seguimos después de entregar</h3><p class="muted">Capacitamos a tu equipo y quedamos disponibles para soporte y mejoras.</p></div>
+      </div>
+      <h3 class="sub">Cómo cambia el día a día</h3>
+      <div class="scroll" tabindex="0" role="region" aria-label="Comparación de tareas hechas a mano y automatizadas">
+      <table class="tbl cmp">
+        <thead><tr><th>Tarea</th><th>Hecha a mano</th><th>Automatizada</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Consultas fuera de horario</th><td>Quedan sin responder hasta el otro día</td><td>Las contesta el asistente y deriva lo importante</td></tr>
+          <tr><th scope="row">Turnos</th><td>Se anotan por teléfono y hay ausencias</td><td>Reserva online con recordatorio automático</td></tr>
+          <tr><th scope="row">Presupuestos</th><td>Se arma una planilla cada vez</td><td>Se calculan solos con tu lista de precios</td></tr>
+          <tr><th scope="row">Stock</th><td>Te enterás cuando ya falta</td><td>Llega un aviso antes de que falte</td></tr>
+          <tr><th scope="row">Seguimiento de clientes</th><td>Depende de la memoria de cada uno</td><td>Lista diaria de a quién llamar</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="muted small">Ejemplos ilustrativos. Lo que aplica a tu negocio se define en el diagnóstico.</p>
     </div>
   </section>
 
@@ -648,6 +776,47 @@ nav a.cur{color:#FFFFFF;border-bottom-color:#0F62FE}
     </div>
   </section>
 
+  <section id="ahorro">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Calculadora</span>
+        <h2>¿Cuánto tiempo podrías recuperar?</h2>
+        <p class="muted">Cargá tus números y mirá una estimación de las horas que hoy se van en tareas repetitivas.</p>
+      </div>
+      <div class="panel calc">
+        <div>
+          <label>Personas que hacen tareas repetitivas
+            <input type="number" id="ah-p" min="1" max="500" value="3">
+          </label>
+          <label>Horas por semana que le dedica cada una
+            <input type="number" id="ah-h" min="1" max="60" value="6">
+          </label>
+          <label>Costo por hora de esa persona, en pesos
+            <input type="number" id="ah-c" min="0" max="9999999" step="500" value="8000">
+          </label>
+          <label>Parte de ese trabajo que se podría automatizar: <span id="ah-av"></span>
+            <input type="range" id="ah-a" min="10" max="90" step="5" value="50">
+          </label>
+        </div>
+        <div>
+          <div class="out" id="ah-out" aria-live="polite"></div>
+          <a class="btn" id="ah-wa" href="https://wa.me/5491125079568" target="_blank" rel="noopener">Enviar este cálculo por WhatsApp</a>
+        </div>
+        <p class="note">Estimación orientativa hecha solo con los números que cargaste. El porcentaje real que se puede automatizar se define en el diagnóstico.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>¿Te lo imaginás con los datos de tu negocio?</h2>
+      <div class="cta">
+        <a class="btn" href="#diagnostico">Pedir diagnóstico sin costo</a>
+        <a class="btn alt" href="https://wa.me/5491125079568?text=Hola%2C%20tecnoros.%20Vengo%20de%20la%20web%20y%20quiero%20hablar%20con%20una%20persona." target="_blank" rel="noopener">Hablar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
   <section id="metodo">
     <div class="wrap">
       <div class="sec-head">
@@ -721,6 +890,13 @@ nav a.cur{color:#FFFFFF;border-bottom-color:#0F62FE}
         <h2>Contanos tu caso en un minuto</h2>
         <p>Marcá lo que querés resolver y el pedido se arma solo. Lo enviás por WhatsApp y te responde una persona del equipo.</p>
         <p class="muted">No hace falta saber de tecnología: alcanza con describir el problema.</p>
+        <h3 class="sub">Qué te llevás del diagnóstico</h3>
+        <ul class="ticks">
+          <li>Una charla para entender cómo trabajás hoy.</li>
+          <li>Qué tareas se pueden automatizar y cuáles no conviene.</li>
+          <li>Con qué tipo de solución se resolvería cada una.</li>
+          <li>Los próximos pasos, sin compromiso de contratar.</li>
+        </ul>
       </div>
     <form class="order" id="pedido" aria-labelledby="pedido-titulo">
       <div class="order-head">
@@ -746,6 +922,16 @@ nav a.cur{color:#FFFFFF;border-bottom-color:#0F62FE}
         <label for="rubro">Rubro de tu empresa</label>
         <input id="rubro" type="text" maxlength="80" autocomplete="organization-title" placeholder="Ej.: consultorio, acopio de cereales, comercio">
       </div>
+      <div class="two">
+        <div class="field">
+          <label for="tam">Tamaño de la empresa</label>
+          <select id="tam"><option value="">Elegí una opción</option><option>Trabajo solo</option><option>2 a 10 personas</option><option>11 a 50 personas</option><option>Más de 50 personas</option></select>
+        </div>
+        <div class="field">
+          <label for="plazo">¿Para cuándo lo necesitás?</label>
+          <select id="plazo"><option value="">Elegí una opción</option><option>Lo antes posible</option><option>En 1 a 3 meses</option><option>Estoy averiguando</option></select>
+        </div>
+      </div>
       <pre id="vista" aria-live="polite"></pre>
       <div class="order-foot">
         <a class="btn signal" id="wa-pedido" href="https://wa.me/5491125079568" target="_blank" rel="noopener">Enviar por WhatsApp</a>
@@ -770,13 +956,43 @@ nav a.cur{color:#FFFFFF;border-bottom-color:#0F62FE}
     </div>
   </section>
 <a class="wa-float" href="https://wa.me/5491125079568?text=Hola%2C%20tecnoros.%20Vengo%20de%20la%20web%20y%20quiero%20hablar%20con%20una%20persona." target="_blank" rel="noopener">WhatsApp</a>
+<div class="prog" aria-hidden="true"><i id="prog"></i></div>
+<button class="top" id="arriba" type="button" hidden>Volver arriba</button>
+<div class="mbar">
+  <a class="btn" href="#diagnostico">Diagnóstico gratis</a>
+  <a class="btn alt" href="https://wa.me/5491125079568?text=Hola%2C%20tecnoros.%20Vengo%20de%20la%20web%20y%20quiero%20hablar%20con%20una%20persona." target="_blank" rel="noopener">WhatsApp</a>
+</div>
 </main>
 
 
 <footer>
-  <div class="wrap">
-    <span>© 2026 tecnoros.ar · Rosario, Argentina</span>
-    <span>Automatización · Ciberseguridad · Robótica · Electrónica · Machine learning</span>
+  <div class="wrap foot">
+    <div>
+      <strong class="fbrand">tecnoros.ar</strong>
+      <p>Automatización, ciberseguridad, robótica, electrónica, machine learning y software a medida.</p>
+      <p>Rosario, Santa Fe, Argentina. Trabajamos en remoto.</p>
+    </div>
+    <nav aria-label="Pie de página">
+      <strong>Sitio</strong>
+      <a href="#servicios">Servicios</a>
+      <a href="#rubros">Rubros</a>
+      <a href="#demos">Demos</a>
+      <a href="#ahorro">Calculadora</a>
+      <a href="#metodo">Cómo trabajamos</a>
+      <a href="#faq">Preguntas frecuentes</a>
+    </nav>
+    <div class="fcol">
+      <strong>Contacto</strong>
+      <a href="https://wa.me/5491125079568" target="_blank" rel="noopener">WhatsApp +54 9 11 2507-9568</a>
+      <a href="https://www.linkedin.com/company/145382483" target="_blank" rel="noopener">LinkedIn</a>
+      <button class="flink" id="compartir" type="button">Copiar enlace del sitio</button>
+      <button class="flink" id="imprimir" type="button">Guardar resumen en PDF</button>
+      <span id="f-estado" role="status"></span>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <span>© 2026 tecnoros.ar</span>
+    <span>Este sitio no usa cookies de seguimiento. Lo que escribís en las demos no sale de tu navegador.</span>
   </div>
 </footer>
 

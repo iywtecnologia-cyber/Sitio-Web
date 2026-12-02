@@ -6,6 +6,9 @@
     var nom=document.getElementById('nombre').value.trim();
     var t='Hola, tecnoros.'+(nom?' Soy '+nom+'.':'')+' Quiero un diagnóstico sin costo.';
     if(rubro.value.trim()) t+='\nRubro: '+rubro.value.trim();
+    var tam=document.getElementById('tam').value,plazo=document.getElementById('plazo').value;
+    if(tam) t+='\nTamaño: '+tam;
+    if(plazo) t+='\nPlazo: '+plazo;
     t+='\nMe interesa:\n'+(sel.length?sel.join('\n'):'- (marcá al menos una opción)');
     return t;
   }
@@ -388,4 +391,71 @@
     })},{rootMargin:'-45% 0px -50% 0px'});
     [].slice.call(document.querySelectorAll('main section[id]')).forEach(function(s){io.observe(s)});
   }catch(e){}
+})();
+
+/* Bloques comerciales: guía, calculadora, progreso, compartir */
+(function(){
+  function $(id){return document.getElementById(id)}
+  function pesos(n){return '$ '+Math.round(n).toLocaleString('es-AR')}
+  var WA='https://wa.me/5491125079568?text=';
+
+  /* Guía: por dónde empezar */
+  var G={consultas:['Chatbot de atención 24/7','Responde las consultas repetidas a cualquier hora y te pasa solo las que necesitan a una persona.','chat','Probar el chatbot'],
+    turnos:['Agenda de turnos con recordatorios','Tus clientes reservan solos y reciben un recordatorio, así bajan las ausencias.','turnos','Probar la agenda'],
+    presu:['Automatización de presupuestos','El presupuesto se arma con tu lista de precios y sale listo para enviar.','presu','Probar el presupuesto'],
+    stock:['Sensores y alertas','Te avisa cuando el stock baja o un equipo sale de rango, antes de que sea un problema.','sens','Probar sensores y alertas'],
+    seg:['Evaluación de ciberseguridad','Revisamos qué tan expuesta está tu empresa y por dónde conviene empezar a protegerla.','seg','Hacer el chequeo rápido'],
+    fisica:['Robótica a medida','Diseñamos un robot o equipo para esa tarea puntual de tu planta, depósito o campo.','robot','Diseñar un robot']};
+  var gq=$('g-q'),go=$('g-out');
+  function guia(k){
+    [].slice.call(gq.children).forEach(function(b){var on=b.getAttribute('data-k')===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
+    if(!k){go.innerHTML='<span class="muted">Todavía no elegiste ninguna opción.</span>';return}
+    var r=G[k],txt=gq.querySelector('[data-k="'+k+'"]').textContent;
+    go.innerHTML='<span class="pill ok">Te recomendamos empezar por</span><strong class="big"></strong><span class="g-d"></span><div class="cta"><button class="btn" type="button" id="g-demo"></button><a class="btn alt" id="g-wa" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>';
+    go.querySelector('.big').textContent=r[0];go.querySelector('.g-d').textContent=r[1];
+    var d=$('g-demo');d.textContent=r[3];
+    d.addEventListener('click',function(){var t=document.querySelector('.tabs button[data-d="'+r[2]+'"]');if(t)t.click();$('demos').scrollIntoView()});
+    $('g-wa').href=WA+encodeURIComponent('Hola, tecnoros. Lo que más tiempo me quita es: '+txt.toLowerCase()+'. Me interesa: '+r[0]+'.');
+  }
+  gq.addEventListener('click',function(e){var k=e.target.getAttribute('data-k');if(k)guia(k)});
+  guia(null);
+
+  /* Calculadora de ahorro */
+  function num(id,min,max){var v=parseFloat($(id).value);if(isNaN(v))v=min;return Math.max(min,Math.min(max,v))}
+  function ahorro(){
+    var p=num('ah-p',1,500),h=num('ah-h',1,60),c=num('ah-c',0,9999999),a=num('ah-a',10,90);
+    $('ah-av').textContent=a+' %';
+    var horas=p*h*4.33*a/100,mes=horas*c;
+    $('ah-out').innerHTML='<span class="pill ok">Estimación</span><strong class="big">'+Math.round(horas).toLocaleString('es-AR')+' horas por mes</strong>'
+      +'<span>Es el tiempo que tu equipo podría dedicar a otra cosa.</span>'
+      +'<div style="display:flex;justify-content:space-between;gap:12px;border-top:1px dashed var(--line);padding-top:8px"><span>Valor de esas horas por mes</span><strong>'+pesos(mes)+'</strong></div>'
+      +'<div style="display:flex;justify-content:space-between;gap:12px"><span>Valor por año</span><strong>'+pesos(mes*12)+'</strong></div>';
+    $('ah-wa').href=WA+encodeURIComponent('Hola, tecnoros. Usé la calculadora del sitio: '+p+' personas, '+h+' horas por semana cada una, '+a+' % automatizable. Estimación: '+Math.round(horas)+' horas por mes. Quiero un diagnóstico.');
+  }
+  ['ah-p','ah-h','ah-c','ah-a'].forEach(function(id){$(id).addEventListener('input',ahorro)});
+  ['ah-p','ah-h','ah-c'].forEach(function(id){$(id).addEventListener('change',function(){var e=$(id);e.value=num(id,+e.min,+e.max);ahorro()})});
+  ahorro();
+
+  /* Progreso de lectura y volver arriba */
+  var bar=$('prog'),up=$('arriba'),tick=false;
+  function onScroll(){
+    tick=false;var d=document.documentElement,max=d.scrollHeight-window.innerHeight,y=window.pageYOffset||d.scrollTop;
+    bar.style.width=(max>0?Math.min(100,y/max*100):0)+'%';up.hidden=y<900;
+  }
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+  up.addEventListener('click',function(){window.scrollTo(0,0);var m=$('inicio');if(m)m.focus({preventScroll:true})});
+  onScroll();
+
+  /* Compartir e imprimir */
+  var fe=$('f-estado');
+  $('compartir').addEventListener('click',function(){
+    var url='https://tecnoros.ar/';
+    function ok(){fe.textContent='Enlace copiado: '+url}
+    function no(){fe.textContent='Copiá este enlace: '+url}
+    try{navigator.clipboard.writeText(url).then(ok,no)}catch(e){no()}
+  });
+  $('imprimir').addEventListener('click',function(){
+    [].slice.call(document.querySelectorAll('.faq details')).forEach(function(d){d.open=true});
+    try{window.print()}catch(e){fe.textContent='Usá Ctrl + P para imprimir o guardar como PDF.'}
+  });
 })();
