@@ -357,6 +357,26 @@ nav a.cur{color:#FFFFFF;border-bottom-color:#2447F9}
 @media (max-width:860px){.hact{padding-right:12px}}
 @media (max-width:520px){.cards.four{grid-template-columns:minmax(0,1fr)}}
 
+/* TecnoRos Agro */
+.card.agro{background:var(--surface);border:2px solid #2E7D4F}
+.card.agro .tag{color:#1F6B3F;font-weight:600}
+.card.agro h3{font-family:var(--display);font-size:1.5rem}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .card.agro .tag{color:#7FD6A1}}
+:root[data-theme="dark"] .card.agro .tag{color:#7FD6A1}
+#g-q [data-k="agro"]::before{content:"🚜"}
+.ag-item{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;background:var(--paper);border-radius:12px;padding:12px 14px}
+.ag-item b{display:block}
+.ag-item small{color:var(--muted)}
+.ag-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
+.ag-dl dt{color:var(--muted)}.ag-dl dd{margin:0;font-weight:500}
+.ag-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ag-steps li{padding-left:26px;position:relative;color:var(--muted)}
+.ag-steps li::before{content:"";position:absolute;left:4px;top:.45em;width:10px;height:10px;border-radius:50%;border:2px solid var(--muted)}
+.ag-steps li.hecho{color:var(--ink)}
+.ag-steps li.hecho::before{background:var(--live);border-color:var(--live)}
+.ag-steps li.ahora{color:var(--ink);font-weight:600}
+.ag-steps li.ahora::before{border-color:var(--accent);background:var(--accent)}
+
 /* Xcambios */
 .card.xc{border:1px solid var(--accent);background:var(--paper)}
 .card.xc .tag{color:var(--petrol);font-weight:600}
@@ -770,6 +790,7 @@ main{overflow-x:clip}
           <button class="chip" type="button" data-k="seg">No sé qué tan segura está mi empresa</button>
           <button class="chip" type="button" data-k="fisica">Una tarea física repetitiva</button>
           <button class="chip" type="button" data-k="cambio">Cotizar y seguir operaciones de cambio</button>
+          <button class="chip" type="button" data-k="agro">Comprar, vender o alquilar maquinaria agrícola</button>
         </div>
         <div class="out guia-out" id="g-out" aria-live="polite"></div>
       </div>
@@ -824,7 +845,7 @@ main{overflow-x:clip}
           <span class="emo" aria-hidden="true">🌾</span>
           <h3>Agro</h3>
           <p class="muted">Control de insumos, equipos para el campo y proyección de ventas o demanda.</p>
-          <button class="try" type="button" data-demo="robot">Diseñar un robot de campo</button>
+          <button class="try" type="button" data-demo="agro">Probar TecnoRos Agro</button>
         </article>
       </div>
     </div>
@@ -872,6 +893,17 @@ main{overflow-x:clip}
           <h3>Chatbot con IA para atención 24/7</h3>
           <p class="muted">Responde consultas de tus clientes con IA a cualquier hora y deriva a una persona cuando hace falta.</p>
           <button class="try" type="button" data-demo="chat">Probar el chatbot</button>
+        </article>
+        <article class="card agro" style="grid-column:1/-1">
+          <span class="state">Acceso anticipado</span>
+          <span class="tag">TecnoRos Agro</span>
+          <h3>Maquinaria agrícola y su traslado, en una sola plataforma</h3>
+          <p class="muted">TecnoRos Agro conecta la compra, la venta y el alquiler de maquinaria agrícola con la gestión del traslado. Productores y concesionarias exploran equipos, consultan sus condiciones y negocian desde un mismo lugar.</p>
+          <p class="muted">Cuando cierran el acuerdo, piden cotizaciones de transporte con los datos del equipo ya cargados y siguen la operación desde su mesa de trabajo.</p>
+          <div class="cta">
+            <button class="btn" type="button" data-demo="agro">Probar la demo</button>
+            <a class="btn alt" href="https://wa.me/5491125079568?text=Hola%2C%20tecnoros.%20Quiero%20acceso%20anticipado%20a%20TecnoRos%20Agro." target="_blank" rel="noopener">Pedir acceso anticipado</a>
+          </div>
         </article>
         <article class="card xc" style="grid-column:1/-1">
           <span class="state">En funcionamiento</span>
@@ -937,6 +969,7 @@ main{overflow-x:clip}
         <button role="tab" type="button" data-d="tero" aria-selected="false">TERO Security</button>
         <button role="tab" type="button" data-d="chaja" aria-selected="false">Chajá</button>
         <button role="tab" type="button" data-d="xc" aria-selected="false">Xcambios</button>
+        <button role="tab" type="button" data-d="agro" aria-selected="false">TecnoRos Agro</button>
       </div>
 
       <div class="panel" id="d-chat" role="tabpanel">
@@ -1143,6 +1176,15 @@ main{overflow-x:clip}
           <div class="out" id="xc-ops" aria-live="polite"></div>
         </div>
         <p class="note">Simulación: no se mueve dinero, no se crean cuentas y los tipos de cambio y la comisión son inventados para el ejemplo. No son cotizaciones reales.</p>
+      </div>
+
+      <div class="panel" id="d-agro" role="tabpanel" hidden>
+        <div id="ag-main" aria-live="polite"></div>
+        <div>
+          <div class="out" id="ag-mesa" aria-live="polite"></div>
+          <button class="try" type="button" id="ag-reset">Empezar de nuevo</button>
+        </div>
+        <p class="note">Simulación: los equipos, precios, respuestas del vendedor, transportistas y distancias son inventados. No se publica ni se contrata nada real.</p>
       </div>
     </div>
   </section>

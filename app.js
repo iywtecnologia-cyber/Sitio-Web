@@ -418,7 +418,8 @@
     stock:['Sensores y alertas','Te avisa cuando el stock baja o un equipo sale de rango, antes de que sea un problema.','sens','Probar sensores y alertas'],
     seg:['Evaluación de ciberseguridad','Revisamos qué tan expuesta está tu empresa y por dónde conviene empezar a protegerla.','seg','Hacer el chequeo rápido'],
     fisica:['Robótica a medida','Diseñamos un robot o equipo para esa tarea puntual de tu planta, depósito o campo.','robot','Diseñar un robot'],
-    cambio:['Xcambios, plataforma para casas de cambio','Tus clientes cotizan, operan dentro de tus límites y siguen cada envío de punta a punta.','xc','Probar gratis la demo']};
+    cambio:['Xcambios, plataforma para casas de cambio','Tus clientes cotizan, operan dentro de tus límites y siguen cada envío de punta a punta.','xc','Probar gratis la demo'],
+    agro:['TecnoRos Agro','Explorás equipos, negociás y pedís el traslado con los datos ya cargados, todo en un mismo lugar.','agro','Probar la demo']};
   var gq=$('g-q'),go=$('g-out');
   function guia(k){
     [].slice.call(gq.children).forEach(function(b){var on=b.getAttribute('data-k')===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
@@ -647,4 +648,76 @@
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var w=['el software','un chatbot','un robot','un sensor'],i=0;
   setInterval(function(){if(document.hidden)return;i=(i+1)%w.length;el.textContent=w[i]},2400);
+})();
+
+/* TecnoRos Agro: recorrido simulado de explorar, negociar, pedir traslado y seguir la operación */
+(function(){
+  function $(id){return document.getElementById(id)}
+  var main=$('ag-main'),mesa=$('ag-mesa');if(!main)return;
+  function usd(n){return 'USD '+Math.round(n).toLocaleString('es-AR')}
+  var E=[
+    {id:1,n:'Tractor de 180 HP',tipo:'Venta',anio:2019,uso:'3.200 horas',lugar:'Venado Tuerto, Santa Fe',cond:'Muy buen estado, service al día',precio:68000,peso:'7,2 t',dim:'5,1 × 2,5 × 3,0 m'},
+    {id:2,n:'Cosechadora axial',tipo:'Venta',anio:2017,uso:'4.100 horas',lugar:'Marcos Juárez, Córdoba',cond:'Buen estado, con plataforma',precio:145000,peso:'16 t',dim:'9,0 × 3,5 × 3,9 m'},
+    {id:3,n:'Sembradora de 16 surcos',tipo:'Alquiler',anio:2021,uso:'2 campañas',lugar:'Pergamino, Buenos Aires',cond:'Lista para la campaña',precio:1800,peso:'6,5 t',dim:'8,2 × 3,2 × 2,8 m'},
+    {id:4,n:'Pulverizadora autopropulsada',tipo:'Alquiler',anio:2020,uso:'2.600 horas',lugar:'Rafaela, Santa Fe',cond:'Revisada, botalón de 28 m',precio:2500,peso:'9,8 t',dim:'7,4 × 3,3 × 3,7 m'},
+    {id:5,n:'Tolva autodescargable de 28 t',tipo:'Venta',anio:2018,uso:'5 campañas',lugar:'Río Cuarto, Córdoba',cond:'Buen estado, cubiertas nuevas',precio:22000,peso:'5,4 t',dim:'7,8 × 3,0 × 3,4 m'}];
+  var DEST=['Rosario, Santa Fe','Pehuajó, Buenos Aires','Villa María, Córdoba','Gualeguaychú, Entre Ríos'];
+  var PASOS=['Explorar equipos','Negociar','Acuerdo cerrado','Traslado cotizado','En viaje','Entregado'];
+  var s;
+  function reset(){s={paso:0,filtro:'Todos',eq:null,contra:null,acuerdo:null,dest:0,flete:null,msg:''};pintar()}
+  function unidad(e){return e.tipo==='Alquiler'?' por semana':''}
+  function fletes(){var km=140+((s.eq.id*37+s.dest*83)%380),t=parseFloat(s.eq.peso.replace(',','.'));
+    return [['Transporte Demo Norte',km*(2.1+t*0.05),2],['Carretones Demo Centro',km*(2.4+t*0.05),1],['Logística Demo Sur',km*(1.9+t*0.05),4]].map(function(x){return {n:x[0],p:x[1],d:x[2],km:km}})}
+  function vistaMain(){
+    var e=s.eq,h='';
+    if(s.paso===0&&!e){
+      h='<h3>Explorá los equipos</h3><div class="chips" id="ag-f">'+['Todos','Venta','Alquiler'].map(function(f){return '<button class="chip'+(s.filtro===f?' on':'')+'" type="button" data-f="'+f+'" aria-pressed="'+(s.filtro===f)+'">'+f+'</button>'}).join('')+'</div>';
+      E.filter(function(x){return s.filtro==='Todos'||x.tipo===s.filtro}).forEach(function(x){
+        h+='<div class="ag-item"><span><b>'+x.n+'</b><small>'+x.tipo+' · '+x.lugar+' · '+usd(x.precio)+unidad(x)+'</small></span><button class="chip" type="button" data-ver="'+x.id+'">Ver condiciones</button></div>'});
+      return h;
+    }
+    if(s.paso<=1){
+      h='<h3>'+e.n+'</h3><dl class="ag-dl"><dt>Operación</dt><dd>'+e.tipo+'</dd><dt>Año</dt><dd>'+e.anio+'</dd><dt>Uso</dt><dd>'+e.uso+'</dd><dt>Ubicación</dt><dd>'+e.lugar+'</dd><dt>Condición</dt><dd>'+e.cond+'</dd><dt>Precio pedido</dt><dd>'+usd(e.precio)+unidad(e)+'</dd></dl>'
+        +'<label>Tu oferta, en dólares'+unidad(e)+'<input type="number" id="ag-of" min="1" max="9999999" step="100" value="'+(s.oferta||Math.round(e.precio*0.9))+'"></label>'
+        +'<div class="cta"><button class="btn" type="button" data-act="ofertar">Enviar oferta</button><button class="btn alt" type="button" data-act="volver">Ver otros equipos</button></div>';
+      if(s.contra)h+='<div class="out"><span class="pill warn">Contraoferta del vendedor</span><span>Te propone cerrar en <b>'+usd(s.contra)+unidad(e)+'</b>.</span><button class="chip on" type="button" data-act="aceptar">Aceptar la contraoferta</button></div>';
+      if(s.msg)h+='<span class="bad">'+s.msg+'</span>';
+      return h;
+    }
+    if(s.paso===2){
+      h='<h3>Pedí el traslado</h3><p class="muted">Los datos del equipo ya están cargados. Solo elegí el destino.</p><dl class="ag-dl"><dt>Equipo</dt><dd>'+e.n+'</dd><dt>Peso</dt><dd>'+e.peso+'</dd><dt>Medidas</dt><dd>'+e.dim+'</dd><dt>Origen</dt><dd>'+e.lugar+'</dd></dl>'
+        +'<label>Destino<select id="ag-dest">'+DEST.map(function(d,i){return '<option value="'+i+'"'+(i===s.dest?' selected':'')+'>'+d+'</option>'}).join('')+'</select></label><strong>Cotizaciones recibidas</strong>';
+      fletes().forEach(function(f,i){h+='<div class="ag-item"><span><b>'+f.n+'</b><small>'+f.km+' km · llega en '+f.d+(f.d===1?' día':' días')+' · '+usd(f.p)+'</small></span><button class="chip" type="button" data-flete="'+i+'">Elegir</button></div>'});
+      return h;
+    }
+    h='<h3>Tu operación está en marcha</h3><p class="muted">Desde la mesa de trabajo seguís cada paso hasta la entrega.</p>';
+    if(s.paso<5)h+='<button class="btn" type="button" data-act="avanzar">'+(s.paso===3?'Simular la salida del camión':'Simular la entrega')+'</button>';
+    else h+='<span class="pill ok">Equipo entregado</span><span>Así se cierra una operación completa. Si querés usar TecnoRos Agro cuando salga, pedí acceso anticipado.</span><a class="btn" target="_blank" rel="noopener" href="https://wa.me/5491125079568?text='+encodeURIComponent('Hola, tecnoros. Probé la demo de TecnoRos Agro y quiero acceso anticipado.')+'">Pedir acceso anticipado</a>';
+    return h;
+  }
+  function vistaMesa(){
+    var h='<strong>Mesa de trabajo</strong><ol class="ag-steps">'+PASOS.map(function(p,i){return '<li class="'+(i<s.paso?'hecho':i===s.paso?'ahora':'')+'">'+p+'</li>'}).join('')+'</ol>';
+    if(s.eq)h+='<div class="cj-row"><span>Equipo</span><span>'+s.eq.n+'</span></div>';
+    if(s.acuerdo)h+='<div class="cj-row"><span>Acuerdo</span><span>'+usd(s.acuerdo)+unidad(s.eq)+'</span></div>';
+    if(s.flete)h+='<div class="cj-row"><span>Traslado</span><span>'+s.flete.n+', '+usd(s.flete.p)+'</span></div><div class="cj-row"><span>Destino</span><span>'+DEST[s.dest]+'</span></div>';
+    if(!s.eq)h+='<span class="muted">Elegí un equipo para empezar.</span>';
+    return h;
+  }
+  function pintar(){main.innerHTML=vistaMain();mesa.innerHTML=vistaMesa()}
+  main.addEventListener('click',function(e){
+    var t=e.target,f=t.getAttribute('data-f'),v=t.getAttribute('data-ver'),act=t.getAttribute('data-act'),fl=t.getAttribute('data-flete');
+    if(f){s.filtro=f;pintar();return}
+    if(v){s.eq=E.filter(function(x){return x.id===+v})[0];s.paso=1;s.contra=null;s.msg='';s.oferta=null;pintar();return}
+    if(fl!==null){s.flete=fletes()[+fl];s.paso=3;pintar();return}
+    if(act==='volver'){s.eq=null;s.paso=0;s.contra=null;s.msg='';pintar();return}
+    if(act==='ofertar'){var o=parseFloat($('ag-of').value);s.msg='';s.oferta=isNaN(o)?null:o;
+      if(isNaN(o)||o<=0){s.msg='Escribí un monto mayor que cero.';pintar();return}
+      if(o>=s.eq.precio*0.93){s.acuerdo=Math.min(o,s.eq.precio);s.paso=2;s.contra=null}else{s.contra=Math.round((o+s.eq.precio)/2/100)*100}
+      pintar();return}
+    if(act==='aceptar'){s.acuerdo=s.contra;s.contra=null;s.paso=2;pintar();return}
+    if(act==='avanzar'){if(s.paso<5)s.paso++;pintar()}
+  });
+  main.addEventListener('change',function(e){if(e.target.id==='ag-dest'){s.dest=+e.target.value;pintar()}});
+  $('ag-reset').addEventListener('click',reset);
+  reset();
 })();
