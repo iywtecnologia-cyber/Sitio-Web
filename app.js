@@ -438,7 +438,7 @@
     stock:['Sensores y alertas','Te avisa cuando el stock baja o un equipo sale de rango, antes de que sea un problema.','sens','Probar sensores y alertas'],
     seg:['Evaluación de ciberseguridad','Revisamos qué tan expuesta está tu empresa y por dónde conviene empezar a protegerla.','seg','Hacer el chequeo rápido'],
     fisica:['Robótica a medida','Diseñamos un robot o equipo para esa tarea puntual de tu planta, depósito o campo.','robot','Diseñar un robot'],
-    cambio:['Xcambios, plataforma para casas de cambio','Tus clientes cotizan, operan dentro de tus límites y siguen cada envío de punta a punta.','xc','Probar gratis la demo'],
+    cambio:['OpenChange, plataforma para casas de cambio','Tus clientes cotizan, operan dentro de tus límites y siguen cada envío de punta a punta.','xc','Probar gratis la demo'],
     agro:['TecnoRos Agro','Explorás equipos, negociás y pedís el traslado con los datos ya cargados, todo en un mismo lugar.','agro','Probar la demo']};
   var gq=$('g-q'),go=$('g-out');
   function guia(k){
@@ -614,7 +614,7 @@
   reset();
 })();
 
-/* Xcambios: prueba limitada con datos simulados (sin dinero ni cotizaciones reales) */
+/* OpenChange: prueba limitada con datos simulados (sin dinero ni cotizaciones reales) */
 (function(){
   function $(id){return document.getElementById(id)}
   if(!$('xc-ruta'))return;
@@ -641,7 +641,7 @@
   function lista(){
     var hechas=ops.filter(function(o){return o.e===3}).length;
     $('xc-res').innerHTML='<strong>Tu prueba</strong><div class="cj-row"><span>Operaciones usadas</span><span>'+ops.length+' de '+LIM+'</span></div><div class="meter"><i style="width:'+(ops.length/LIM*100)+'%"></i></div><div class="cj-row"><span>Completadas</span><span>'+hechas+'</span></div>'
-      +(ops.length>=LIM?'<span class="pill warn">Límite de la demo alcanzado</span><span>Para ver la plataforma completa, con tus monedas y tus límites, escribinos.</span><a class="chip on" style="text-decoration:none;align-self:flex-start" target="_blank" rel="noopener" href="https://wa.me/5491125079568?text='+encodeURIComponent('Hola, tecnoros. Probé la demo de Xcambios y quiero ver la plataforma completa.')+'">Pedir una prueba completa</a>':'');
+      +(ops.length>=LIM?'<span class="pill warn">Límite de la demo alcanzado</span><span>Para ver la plataforma completa, con tus monedas y tus límites, escribinos.</span><a class="chip on" style="text-decoration:none;align-self:flex-start" target="_blank" rel="noopener" href="https://wa.me/5491125079568?text='+encodeURIComponent('Hola, tecnoros. Probé la demo de OpenChange y quiero ver la plataforma completa.')+'">Pedir una prueba completa</a>':'');
     var h='<strong>Operaciones simuladas</strong>';
     if(!ops.length)h+='<span class="muted">Todavía no creaste ninguna. Cotizá y tocá "Crear operación simulada".</span>';
     ops.slice().reverse().forEach(function(o){
