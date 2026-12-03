@@ -21,7 +21,7 @@
     estado.textContent='Marcá al menos una opción para armar el pedido.';
     document.getElementById('t1').focus();return true;
   }
-  var CRM='https://crm-tecnoros.vercel.app/api/lead', ultimoLead='';
+  var CRM='https://crm.tecnoros.ar/api/lead', ultimoLead='';
   function enviarLead(){
     var sel=[].slice.call(form.querySelectorAll('input[type=checkbox]:checked')).map(function(c){return c.value});
     var lead={
